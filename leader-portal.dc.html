@@ -107,7 +107,7 @@
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px 28px; background:#F3E7D8; color:#16140F; border:1px solid #E7DFCF; border-radius:16px; padding:22px clamp(20px,4vw,28px); margin-bottom:14px;">
             <div style="min-width:0;">
               <div style="font-size:11px; letter-spacing:2px; font-weight:700; color:#6E6759; text-transform:uppercase; margin-bottom:5px;">Featured · Church on Fire Conference</div>
-              <div style="font-weight:800; font-size:clamp(19px,2.4vw,23px); letter-spacing:-0.3px;">March 11–13, 2027 · Citipointe Church Nashville</div>
+              <div style="font-weight:800; font-size:clamp(19px,2.4vw,23px); letter-spacing:-0.3px;">April 15–17, 2027 · Citipointe Church Nashville</div>
               <div style="font-size:13.5px; color:#6E6759; margin-top:5px;">Leaders, get registered and bring your team.</div>
             </div>
             <a href="https://www.churchonfirenashville.com" target="_blank" rel="noopener" style="flex:none; display:inline-block; background:#191713; color:#FBF8F3; font-weight:700; font-size:14px; padding:12px 24px; border-radius:100px; text-decoration:none;" style-hover="background:#3A352C;">Sign up on the conference site →</a>
@@ -139,17 +139,6 @@
                 <div style="font-size:13px; color:#9C927E; margin-top:5px;">Every group starts the same night, Nashville &amp; Franklin</div>
               </div>
             </sc-if>
-            <div style="order:20261108; background:#FFFFFF; color:#16140F; border:1px solid #E7DFCF; border-radius:16px; flex:1 1 200px; max-width:300px; padding:20px clamp(20px,4vw,28px);">
-              <div style="font-size:11px; letter-spacing:2px; font-weight:700; color:#9C927E; text-transform:uppercase; margin-bottom:5px;">Miracle Offering</div>
-              <div style="font-weight:800; font-size:19px;">Sunday, Nov 8</div>
-              <div style="font-size:13px; color:#9C927E; margin-top:5px;">Faith Love Hope &middot; both campuses</div>
-            </div>
-            <div style="order:20261021; background:#FFFFFF; color:#16140F; border:1px solid #E7DFCF; border-radius:16px; flex:1 1 200px; max-width:300px; padding:20px clamp(20px,4vw,28px);">
-              <div style="font-size:11px; letter-spacing:2px; font-weight:700; color:#9C927E; text-transform:uppercase; margin-bottom:5px;">Kingdom Builders Dinner</div>
-              <div style="font-weight:800; font-size:19px;">Wed, Oct 21 &middot; 7:00pm</div>
-              <div style="font-size:13px; color:#9C927E; margin-top:5px;">The Harpeth Hotel — The Courtyard, Franklin TN</div>
-              <a href="https://www.eventbrite.com/e/1998654588677?aff=oddtdtcreator" target="_blank" rel="noopener" style="display:inline-block; margin-top:10px; background:#191713; color:#FBF8F3; font-weight:700; font-size:12.5px; padding:8px 18px; border-radius:100px; text-decoration:none;">Purchase tickets</a>
-            </div>
             <sc-for list="{{ seasons }}" as="sn" hint-placeholder-count="3">
               <div style="order:{{ sn.order }}; background:{{ sn.bg }}; color:{{ sn.color }}; border:1px solid {{ sn.border }}; border-radius:16px; flex:1 1 170px; max-width:280px; padding:20px clamp(20px,4vw,28px);">
                 <div style="font-size:11px; letter-spacing:2px; font-weight:700; color:{{ sn.labelColor }}; text-transform:uppercase; margin-bottom:5px;">{{ sn.label }}</div>

@@ -30,7 +30,7 @@
     ::selection { background: #F3E7D8; }
   </style>
   <script src="https://embed.typeform.com/next/embed.js"></script>
-  <script src="/calendar-events.js?v=20261115a"></script>
+  <script src="/calendar-events.js?v=20261122a"></script>
 </helmet>
 
 <div style="min-height:100vh; background:#FDFBF7; color:#191713;">
@@ -103,7 +103,7 @@
   <sc-if value="{{ showConference }}" hint-placeholder-val="{{ true }}">
     <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px 18px; background:#F3E7D8; color:#191713; padding:13px clamp(20px,4vw,72px); text-align:center; border-bottom:1px solid #ECE5D8;">
       <span style="font-size:12px; letter-spacing:2.5px; font-weight:800; text-transform:uppercase;">Church on Fire Conference</span>
-      <span style="font-family:'Minion Pro', Georgia, serif; font-style:italic; font-size:15.5px; color:#6E6759;">March 11–13, 2027 · Citipointe Church Nashville</span>
+      <span style="font-family:'Minion Pro', Georgia, serif; font-style:italic; font-size:15.5px; color:#6E6759;">April 15–17, 2027 · Citipointe Church Nashville</span>
       <div style="display:flex; gap:18px; flex-wrap:wrap; justify-content:center;">
         <a href="https://www.churchonfirenashville.com" target="_blank" rel="noopener" style="font-size:13.5px; font-weight:700; color:#191713; text-decoration:none; border-bottom:1px solid rgba(25,23,19,0.4); padding-bottom:1px;">Visit the conference site →</a>
       </div>
@@ -484,7 +484,7 @@ class Component extends DCLogic {
   }
   renderVals() {
     const { campus, submitted, kids, error, sending } = this.state;
-    const showConference = new Date() < new Date(2027, 2, 14); // hides after Mar 13, 2027
+    const showConference = new Date() < new Date(2027, 3, 18); // hides after Apr 17, 2027
     const showLaunchNight = new Date() < new Date(2026, 8, 3); // reverts to generic Lifegroups card after Sep 2, 2026
     const nash = campus === 'Nashville', sel = '#191713', selC = '#FFFFFF', un = '#FDFBF7', unB = '#E0D8C8', unC = '#191713';
     const kidsYes = kids === 'Yes';
