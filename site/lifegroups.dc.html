@@ -224,20 +224,21 @@
     <div style="max-width:1240px; margin:0 auto; padding:clamp(56px,8vw,104px) clamp(20px,4vw,56px);">
       <div style="text-align:center; margin-bottom:52px;">
         <div style="font-size:12.5px; letter-spacing:2.5px; font-weight:700; color:#191713; margin-bottom:20px; text-transform:uppercase;">Find a Lifegroup</div>
-        <h2 style="font-weight:800; font-size:clamp(30px,4.5vw,40px); margin:0 0 16px; letter-spacing:-1px;">Join us Wednesday</h2>
+        <sc-if value="{{ groupsLive }}" hint-placeholder-val="{{ false }}"><h2 style="font-weight:800; font-size:clamp(30px,4.5vw,40px); margin:0 0 16px; letter-spacing:-1px;">Join us Wednesday</h2></sc-if>
+        <sc-if value="{{ groupsComingSoon }}" hint-placeholder-val="{{ true }}"><h2 style="font-weight:800; font-size:clamp(30px,4.5vw,40px); margin:0 0 16px; letter-spacing:-1px;">Between seasons</h2></sc-if>
         <sc-if value="{{ groupsLive }}" hint-placeholder-val="{{ false }}">
           <p style="font-size:16.5px; color:#6E6759; max-width:540px; margin:0 auto;">Every Lifegroup meets on a Wednesday, in homes across Nashville and Franklin. Find the table that fits, then request to join — a leader will reach out personally within the week.</p>
         </sc-if>
         <sc-if value="{{ groupsComingSoon }}" hint-placeholder-val="{{ true }}">
-          <p style="font-size:16.5px; color:#6E6759; max-width:540px; margin:0 auto;">Our next season of Lifegroups is taking shape right now.</p>
+          <p style="font-size:16.5px; color:#6E6759; max-width:540px; margin:0 auto;">Our Lifegroups have wrapped up for this season.</p>
         </sc-if>
       </div>
 
       <sc-if value="{{ groupsComingSoon }}" hint-placeholder-val="{{ true }}">
         <div style="max-width:640px; margin:0 auto; background:#FDFBF7; border:1px solid #ECE5D8; border-radius:22px; padding:clamp(36px,6vw,56px) clamp(24px,5vw,48px); text-align:center;">
-          <div style="display:inline-block; background:#F4EEE3; color:#6E6759; font-size:12px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:7px 16px; border-radius:100px; margin-bottom:20px;">Launch Night · Wednesday, September 2</div>
-          <div style="font-family:'Minion Pro', Georgia, serif; font-style:italic; font-size:clamp(22px,3.5vw,27px); color:#191713; margin-bottom:14px;">Groups for the new season are being set right now.</div>
-          <p style="font-size:15.5px; line-height:1.75; color:#6E6759; margin:0 0 26px;">We'll open sign-ups here as soon as they're ready. In the meantime, tell us a little about yourself below and we'll personally help you find your people.</p>
+          <div style="display:inline-block; background:#F4EEE3; color:#6E6759; font-size:12px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:7px 16px; border-radius:100px; margin-bottom:20px;">Season wrapped</div>
+          <div style="font-family:'Minion Pro', Georgia, serif; font-style:italic; font-size:clamp(22px,3.5vw,27px); color:#191713; margin-bottom:14px;">Thank you to everyone who gathered around a table this season.</div>
+          <p style="font-size:15.5px; line-height:1.75; color:#6E6759; margin:0 0 26px;">We'll share sign-ups for the next season right here. In the meantime, tell us a little about yourself below and our team will personally help you get connected.</p>
           <a href="#contact" style="display:inline-block; background:#191713; color:#FFFFFF; font-weight:700; font-size:15px; padding:15px 32px; border-radius:100px; text-decoration:none;">Get connected</a>
         </div>
       </sc-if>
@@ -668,7 +669,7 @@ class Component extends DCLogic {
   clearFilters = () => this.setState(s => ({ filters: { ...s.filters, campus: '', area: '', who: '', kids: false } }));
 
   // Set false to put the "new season is being set" panel back in place of the grid
-  groupsLive = true;
+  groupsLive = false;
 
   renderVals() {
     const s = this.state;
