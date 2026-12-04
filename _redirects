@@ -12,6 +12,12 @@
 /visit-us  /visit-us.dc.html  200
 /lets-connect  /lets-connect.dc.html  200
 /community-calendar  /community-calendar.dc.html  200
+/locations  /locations.dc.html  200
+/locations/nashville  /location.dc.html  200
+/locations/franklin  /location.dc.html  200
+/locations/newport  /location.dc.html  200
+# location pages load support.js, site-nav and assets relative to /locations/
+/locations/*  /:splat  200
 /letsconnect  /lets-connect  301
 /visit-us.dc.html  /visit-us  301
 
@@ -46,8 +52,9 @@
 /women  /communities  301
 /prayer  https://citipointe.ccbchurch.com/goto/forms/10/responses/new  302
 /contact  /heartbeat  301
-/nashville  /  301
-/franklin  /  301
+/nashville  /locations/nashville  301
+/franklin  /locations/franklin  301
+/newport  /locations/newport  301
 /calendar  /  301
 /adults  /communities  301
 /sunday-sermons  /#sermons  301
