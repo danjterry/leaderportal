@@ -30,7 +30,7 @@
     ::selection { background: #F3E7D8; }
   </style>
   <script src="https://embed.typeform.com/next/embed.js"></script>
-  <script src="/calendar-events.js?v=20261122a"></script>
+  <script src="/calendar-events.js?v=20261213a"></script>
 </helmet>
 
 <div style="min-height:100vh; background:#FDFBF7; color:#191713;">
@@ -482,12 +482,12 @@ class Component extends DCLogic {
     if (d < today) d = last(today.getFullYear(), today.getMonth() + 1);
     return d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
   }
-  // Lifegroup seasons: Spring Feb to April, Summer June and July, Fall Sep to Nov.
+  // Lifegroup seasons: Winter/Spring Feb to April, Summer June and July, Fall Sep to Nov.
   // Sign-ups open the month before each season starts (Jan, May, Aug).
   lgSeason(now = new Date()) {
     const M = ['January','February','March','April','May','June','July','August','September','October','November','December'];
     const S = [
-      { name: 'Spring', start: 1, end: 3, range: 'February to April' },
+      { name: 'Winter/Spring', start: 1, end: 3, range: 'February to April' },
       { name: 'Summer', start: 5, end: 6, range: 'June and July' },
       { name: 'Fall', start: 8, end: 10, range: 'September to November' },
     ];
