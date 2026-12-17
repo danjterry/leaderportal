@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- PREVIEW: remove noindex and the draft bar at go-live. One template serves /locations/nashville, /locations/franklin and /locations/newport; content comes from /locations-data.js. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<title>Locations | Citipointe Church</title>
+<meta name="description" content="Service times, directions, what to expect, kids and how to plan your visit at each Citipointe Church location.">
+<script src="/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #FDFBF7; font-family: 'Proxima Nova', 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    * { box-sizing: border-box; }
+    a { color: #191713; }
+    a:hover { color: #4A443A; }
+    ::selection { background: #F3E7D8; }
+  </style>
+</helmet>
+
+<div style="min-height:100vh; background:#FDFBF7; color:#191713;">
+
+  <!-- DRAFT BAR (remove at go-live) -->
+  <div style="background:#F3E7D8; border-bottom:1px dashed #C9A96E; padding:10px clamp(20px,4vw,56px); text-align:center; font-size:13.5px; color:#5B4A2A;">
+    <strong>Draft: not yet public.</strong> Anything marked <span style="display:inline-block; font-size:10.5px; font-weight:700; letter-spacing:1.5px; color:#8A6D3B; background:#FDFBF7; border:1px dashed #C9A96E; border-radius:100px; padding:1px 8px;">TBC</span> needs confirming before go-live.
+  </div>
+
+  <dc-import name="site-nav" active="" page-label="Locations" cta-label="Plan your visit" cta-href="#visit" style="position:sticky; top:0; z-index:40;" hint-size="100%,63px"></dc-import>
+
+  <sc-if value="{{ notFound }}" hint-placeholder-val="{{ false }}">
+    <div style="max-width:720px; margin:0 auto; padding:96px 24px; text-align:center;">
+      <h1 style="font-weight:800; font-size:40px; letter-spacing:-1px; margin:0 0 16px;">Location not found</h1>
+      <a href="/locations" style="font-weight:700;">See all locations &rarr;</a>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ ready }}" hint-placeholder-val="{{ true }}">
+
+    <!-- HERO -->
+    <div style="position:relative; min-height:clamp(440px,64vh,620px); display:flex; align-items:flex-end; background:#191713;">
+      <sc-if value="{{ hasHero }}" hint-placeholder-val="{{ true }}">
+        <img src="{{ l.hero }}" alt="{{ l.heroAlt }}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0.72;">
+      </sc-if>
+      <sc-if value="{{ heroTbc }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute; inset:0; background:linear-gradient(135deg, #2A2620 0%, #191713 60%);"></div>
+        <div style="position:absolute; top:20px; right:clamp(20px,4vw,72px); font-size:12.5px; color:#B9B2A4;"><span style="display:inline-block; font-size:10.5px; font-weight:700; letter-spacing:1.5px; color:#8A6D3B; background:#F3E7D8; border:1px dashed #C9A96E; border-radius:100px; padding:2px 9px; margin-right:6px;">TBC</span>{{ heroTbc }}</div>
+      </sc-if>
+      <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(25,23,19,0.1) 25%, rgba(25,23,19,0.85) 100%);"></div>
+      <div style="position:relative; width:100%; padding:clamp(36px,6vw,56px) clamp(20px,4vw,72px) clamp(32px,5vw,48px); color:#FDFBF7;">
+        <div style="font-size:12px; letter-spacing:2.5px; font-weight:700; color:#B9B2A4; text-transform:uppercase; margin-bottom:16px;">{{ l.region }}</div>
+        <h1 style="font-weight:800; font-size:clamp(36px,5.5vw,66px); line-height:1.05; margin:0 0 18px; letter-spacing:-1.5px; max-width:900px;">Welcome to {{ l.formal }}</h1>
+        <p style="font-size:clamp(16.5px,2vw,19px); line-height:1.65; color:#D9D2C4; max-width:600px; margin:0 0 28px;">{{ l.lead }}</p>
+        <div style="display:flex; flex-wrap:wrap; gap:14px;">
+          <a href="#visit" style="display:inline-block; background:#FDFBF7; color:#191713; font-weight:700; font-size:16.5px; padding:18px 42px; border-radius:100px; text-decoration:none;">Plan your visit</a>
+          <a href="#new" style="display:inline-block; border:1px solid rgba(253,251,247,0.5); color:#FDFBF7; font-weight:600; font-size:16px; padding:17px 34px; border-radius:100px; text-decoration:none;">I'm new: what to expect</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- SERVICE TIME & LOCATION -->
+    <div style="max-width:1100px; margin:0 auto; padding:clamp(48px,7vw,88px) clamp(20px,4vw,56px);">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:18px; align-items:stretch;">
+        <div style="background:#FFFFFF; border:1px solid #ECE5D8; border-radius:22px; padding:clamp(28px,4vw,40px); text-align:center; display:flex; flex-direction:column; justify-content:center;">
+          <div style="font-size:12px; letter-spacing:2.5px; font-weight:700; color:#8A8172; text-transform:uppercase; margin-bottom:12px;">{{ l.name }}</div>
+          <div style="font-weight:800; font-size:clamp(26px,3.5vw,32px); letter-spacing:-0.5px; margin-bottom:6px;">{{ l.when }}</div>
+          <div style="font-size:13.5px; font-weight:700; color:#8A8172; margin-bottom:14px;">{{ l.tzName }}</div>
+          <div style="font-size:15px; line-height:1.6; color:#6E6759; margin-bottom:18px;">
+            <sc-for list="{{ l.venue }}" as="v" hint-placeholder-count="2"><div>{{ v }}</div></sc-for>
+          </div>
+          <div><a href="{{ l.map }}" target="_blank" rel="noopener" style="font-size:14px; font-weight:700; color:#191713; text-decoration:none;">Get directions &rarr;</a></div>
+          <sc-if value="{{ l.lengthTbc }}" hint-placeholder-val="{{ false }}">
+            <div style="font-size:13.5px; line-height:1.6; color:#6E6759; margin-top:20px; padding-top:18px; border-top:1px solid #ECE5D8;"><span style="display:inline-block; font-size:10.5px; font-weight:700; letter-spacing:1.5px; color:#8A6D3B; background:#F3E7D8; border:1px dashed #C9A96E; border-radius:100px; padding:2px 9px; margin-right:6px;">TBC</span>{{ l.lengthTbc }}</div>
+          </sc-if>
+          <div style="margin-top:22px;"><a href="#visit" style="display:inline-block; background:#191713; color:#FFFFFF; font-weight:700; font-size:15px; padding:14px 30px; border-radius:100px; text-decoration:none;">Plan your visit</a></div>
+        </div>
+        <div style="border:1px solid #ECE5D8; border-radius:22px; overflow:hidden; min-height:320px; background:#F4EEE3;">
+          <iframe title="Map" src="{{ l.mapEmbed }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="border:0; width:100%; height:100%; min-height:320px; display:block;"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- WHO WE ARE -->
+    <div style="background:#191713; color:#FDFBF7;">
+      <div style="max-width:860px; margin:0 auto; padding:clamp(56px,8vw,96px) clamp(20px,4vw,56px); text-align:center;">
+        <div style="font-size:12.5px; letter-spacing:2.5px; font-weight:700; color:#B9B2A4; text-transform:uppercase; margin-bottom:20px;">Who we are</div>
+        <h2 style="font-weight:800; font-size:clamp(30px,4.5vw,42px); line-height:1.12; margin:0 0 22px; letter-spacing:-1px;">One church, many locations</h2>
+        <p style="font-size:17px; line-height:1.8; color:#B9B2A4; margin:0 0 18px;">We're a nondenominational church. We're unashamed in our worship of Jesus, uncompromising in the Word of God, and relentless in our love for people.</p>
+        <p style="font-size:17px; line-height:1.8; color:#B9B2A4; margin:0;">Citipointe began in Brisbane, Australia in 1974 and is now a global family of churches. Here in {{ l.name }}, we gather every Sunday around Jesus.</p>
+        <sc-if value="{{ l.acknowledgement }}" hint-placeholder-val="{{ false }}">
+          <p style="font-family:'Minion Pro', Georgia, serif; font-style:italic; font-size:clamp(19px,2.6vw,23px); line-height:1.6; color:#FDFBF7; margin:26px 0 0;">{{ l.acknowledgement }}</p>
+          <div style="font-size:13px; color:#8A8172; margin-top:14px;"><span style="display:inline-block; font-size:10.5px; font-weight:700; letter-spacing:1.5px; color:#8A6D3B; background:#F3E7D8; border:1px dashed #C9A96E; border-radius:100px; padding:2px 9px; margin-right:6px;">TBC</span>{{ l.acknowledgementTbc }}</div>
+        </sc-if>
+      </div>
+    </div>
+
+    <!-- WHAT TO EXPECT -->
+    <div id="new" style="max-width:1240px; margin:0 auto; padding:clamp(56px,8vw,96px) clamp(20px,4vw,56px); scroll-margin-top:70px;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:clamp(32px,5vw,72px); align-items:start;">
+        <div>
+          <div style="font-size:12.5px; letter-spacing:2.5px; font-weight:700; text-transform:uppercase; margin-bottom:20px;">New here?</div>
+          <h2 style="font-weight:800; font-size:clamp(30px,4.5vw,42px); line-height:1.12; margin:0 0 22px; letter-spacing:-1px;">What to expect on a Sunday</h2>
+          <p style="font-size:17px; line-height:1.8; color:#6E6759; margin:0;">Walking into a new church can feel like a big step. Here's what your first Sunday in {{ l.name }} looks like, so nothing is a surprise.</p>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; align-content:start;">
+          <sc-for list="{{ l.faqs }}" as="f" hint-placeholder-count="4">
+            <div style="background:#FFFFFF; border:1px solid #ECE5D8; border-radius:22px; padding:clamp(22px,3vw,28px);">
+              <div style="font-family:'Minion Pro', Georgia, serif; font-style:italic; font-size:19px; margin-bottom:10px;">{{ f.q }}</div>
+              <div style="font-size:15px; line-height:1.7; color:#6E6759;">{{ f.a }}</div>
+              <sc-if value="{{ f.tbc }}" hint-placeholder-val="{{ false }}">
+                <div style="font-size:14px; line-height:1.6; color:#8A6D3B; font-style:italic; margin-top:8px;"><span style="display:inline-block; font-style:normal; font-size:10.5px; font-weight:700; letter-spacing:1.5px; color:#8A6D3B; background:#F3E7D8; border:1px dashed #C9A96E; border-radius:100px; padding:2px 9px; margin-right:6px;">TBC</span>{{ f.tbc }}</div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+    <!-- KIDS, YOUTH & COMMUNITIES -->
+    <div style="background:#FFFFFF; border-top:1px solid #ECE5D8; border-bottom:1px solid #ECE5D8;">
+      <div style="max-width:1240px; margin:0 auto; padding:clamp(56px,8vw,96px) clamp(20px,4vw,56px);">
+        <div style="text-align:center; margin-bottom:44px;">
+          <div style="font-size:12.5px; letter-spacing:2.5px; font-weight:700; text-transform:uppercase; margin-bottom:20px;">Kids, youth &amp; communities</div>
+          <h2 style="font-weight:800; font-size:clamp(30px,4.5vw,40px); margin:0; letter-spacing:-1px;">A place for every age</h2>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:18px;">
+          <sc-for list="{{ l.ministries }}" as="m" hint-placeholder-count="3">
+            <div style="background:#FDFBF7; border:1px solid #ECE5D8; border-radius:22px; padding:clamp(26px,4vw,34px);">
+              <div style="font-size:12px; letter-spacing:2.5px; font-weight:700; color:#8A8172; text-transform:uppercase; margin-bottom:12px;">{{ m.kicker }}</div>
+              <div style="font-weight:800; font-size:22px; letter-spacing:-0.5px; margin-bottom:10px;">{{ m.name }}</div>
+              <div style="font-size:15px; line-height:1.7; color:#6E6759;">{{ m.meets }} {{ m.detail }}</div>
+              <sc-if value="{{ m.tbc }}" hint-placeholder-val="{{ false }}">
+                <div style="font-size:14px; line-height:1.6; color:#8A6D3B; font-style:italic; margin-top:8px;"><span style="display:inline-block; font-style:normal; font-size:10.5px; font-weight:700; letter-spacing:1.5px; color:#8A6D3B; background:#F3E7D8; border:1px dashed #C9A96E; border-radius:100px; padding:2px 9px; margin-right:6px;">TBC</span>{{ m.tbc }}</div>
+              </sc-if>
+              <sc-if value="{{ m.href }}" hint-placeholder-val="{{ false }}">
+                <a href="{{ m.href }}" style="display:inline-block; margin-top:14px; font-size:14px; font-weight:700; text-decoration:none;">{{ m.hrefLabel }} &rarr;</a>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+    <!-- NEXT STEPS -->
+    <div style="max-width:1240px; margin:0 auto; padding:clamp(56px,8vw,96px) clamp(20px,4vw,56px);">
+      <div style="text-align:center; margin-bottom:40px;">
+        <div style="font-size:12.5px; letter-spacing:2.5px; font-weight:700; text-transform:uppercase; margin-bottom:18px;">Next steps</div>
+        <h2 style="font-weight:800; font-size:clamp(30px,4.5vw,40px); margin:0; letter-spacing:-1px;">Find your place</h2>
+        <sc-if value="{{ l.nextStepsTbc }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:14px; color:#8A6D3B; font-style:italic; margin-top:14px;"><span style="display:inline-block; font-style:normal; font-size:10.5px; font-weight:700; letter-spacing:1.5px; color:#8A6D3B; background:#F3E7D8; border:1px dashed #C9A96E; border-radius:100px; padding:2px 9px; margin-right:6px;">TBC</span>{{ l.nextStepsTbc }}</div>
+        </sc-if>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px;">
+        <a href="/heartbeat" style="background:#FFFFFF; border:1px solid #ECE5D8; border-radius:22px; padding:clamp(22px,3vw,28px); text-decoration:none; color:#191713;"><div style="font-weight:800; font-size:20px; margin-bottom:6px;">Heartbeat</div><div style="font-size:14.5px; line-height:1.6; color:#6E6759;">Your first step. Discover the heart of our church.</div></a>
+        <a href="/lifegroups" style="background:#FFFFFF; border:1px solid #ECE5D8; border-radius:22px; padding:clamp(22px,3vw,28px); text-decoration:none; color:#191713;"><div style="font-weight:800; font-size:20px; margin-bottom:6px;">Lifegroups</div><div style="font-size:14.5px; line-height:1.6; color:#6E6759;">Life is better together. Find real community.</div></a>
+        <a href="/join-a-team" style="background:#FFFFFF; border:1px solid #ECE5D8; border-radius:22px; padding:clamp(22px,3vw,28px); text-decoration:none; color:#191713;"><div style="font-weight:800; font-size:20px; margin-bottom:6px;">Join a Team</div><div style="font-size:14.5px; line-height:1.6; color:#6E6759;">Serve with purpose. There's a place for your gifts.</div></a>
+        <a href="/following-jesus#baptism" style="background:#FFFFFF; border:1px solid #ECE5D8; border-radius:22px; padding:clamp(22px,3vw,28px); text-decoration:none; color:#191713;"><div style="font-weight:800; font-size:20px; margin-bottom:6px;">Get Baptised</div><div style="font-size:14.5px; line-height:1.6; color:#6E6759;">Take the next step in following Jesus.</div></a>
+      </div>
+    </div>
+
+    <!-- LEADERS -->
+    <div style="background:#191713; color:#FDFBF7;">
+      <div style="max-width:1240px; margin:0 auto; padding:clamp(56px,8vw,96px) clamp(20px,4vw,56px); display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:clamp(32px,5vw,72px); align-items:center;">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:18px;">
+          <sc-for list="{{ leaders }}" as="p" hint-placeholder-count="2">
+            <div>
+              <sc-if value="{{ p.img }}" hint-placeholder-val="{{ true }}">
+                <img src="{{ p.img }}" alt="{{ p.names }}" style="width:100%; aspect-ratio:0.95; object-fit:cover; border-radius:22px; display:block;">
+              </sc-if>
+              <sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ false }}">
+                <div style="width:100%; aspect-ratio:0.95; border-radius:22px; border:1px dashed #6E6759; display:flex; align-items:center; justify-content:center; background:#221F1A; color:#B9B2A4; font-size:13.5px;">Photo</div>
+              </sc-if>
+              <div style="font-weight:800; font-size:18px; margin-top:16px;">{{ p.names }}<sc-if value="{{ p.tbc }}" hint-placeholder-val="{{ false }}"><span style="display:inline-block; font-size:10.5px; font-weight:700; letter-spacing:1.5px; color:#8A6D3B; background:#F3E7D8; border:1px dashed #C9A96E; border-radius:100px; padding:2px 9px; margin-right:6px;">TBC</span><span style="font-weight:400; font-size:14px; color:#B9B2A4;">{{ p.tbc }}</span></sc-if></div>
+              <div style="font-family:'Minion Pro', Georgia, serif; font-style:italic; font-size:15.5px; color:#B9B2A4; margin-top:3px;">{{ p.title }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div>
+          <div style="font-size:12.5px; letter-spacing:2.5px; font-weight:700; color:#B9B2A4; text-transform:uppercase; margin-bottom:20px;">Our leaders</div>
+          <h2 style="font-weight:800; font-size:clamp(30px,4.5vw,42px); line-height:1.12; margin:0 0 22px; letter-spacing:-1px;">The people who'll welcome you</h2>
+          <p style="font-size:17px; line-height:1.8; color:#B9B2A4; margin:0;">Every Sunday in {{ l.name }}, our team will be looking out for you. Come say hi after the service.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLAN YOUR VISIT -->
+    <div id="visit" style="max-width:1100px; margin:0 auto; padding:clamp(56px,8vw,96px) clamp(20px,4vw,56px); scroll-margin-top:70px;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:clamp(28px,5vw,72px); align-items:start;">
+        <div>
+          <div style="font-size:12.5px; letter-spacing:2.5px; font-weight:700; text-transform:uppercase; margin-bottom:20px;">Plan your visit</div>
+          <h2 style="font-weight:800; font-size:clamp(30px,4.5vw,40px); line-height:1.12; margin:0 0 18px; letter-spacing:-1px;">We'll save you a seat</h2>
+          <p style="font-size:16px; line-height:1.75; color:#6E6759; margin:0 0 14px;">Tell us when you're coming and someone will be looking out for you. We'll meet you at the door, show you around, and help your kids get checked in.</p>
+          <p style="font-size:15px; line-height:1.7; color:#191713; font-weight:700; margin:0;">{{ l.formal }} &middot; {{ l.whenTz }}</p>
+        </div>
+
+        <sc-if value="{{ noForm }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#FFFFFF; border:1px dashed #C9A96E; border-radius:22px; padding:clamp(24px,4vw,36px);">
+            <div style="margin-bottom:14px;"><span style="display:inline-block; font-size:10.5px; font-weight:700; letter-spacing:1.5px; color:#8A6D3B; background:#F3E7D8; border:1px dashed #C9A96E; border-radius:100px; padding:2px 9px; margin-right:6px;">TBC</span><strong style="font-size:15px;">{{ l.visitTbc }}</strong></div>
+            <p style="font-size:14.5px; line-height:1.7; color:#6E6759; margin:0;">Same fields as the other locations: name, phone, email, which Sunday, bringing kids and ages, and how you heard about us. Location fixed to {{ l.name }}.</p>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ hasForm }}" hint-placeholder-val="{{ true }}">
+          <div style="background:#FFFFFF; border:1px solid #ECE5D8; border-radius:22px; padding:clamp(24px,4vw,36px);">
+            <sc-if value="{{ notSubmitted }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex; flex-direction:column; gap:18px;">
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:10px;">
+                  <div>
+                    <div style="font-size:13px; font-weight:700; margin-bottom:8px;">First name *</div>
+                    <input autocomplete="given-name" onInput="{{ setFirst }}" placeholder="First name" style="width:100%; border:1px solid #E0D8C8; border-radius:12px; padding:14px 16px; font-size:15.5px; font-family:inherit; background:#FDFBF7; outline:none;">
+                  </div>
+                  <div>
+                    <div style="font-size:13px; font-weight:700; margin-bottom:8px;">Last name *</div>
+                    <input autocomplete="family-name" onInput="{{ setLast }}" placeholder="Last name" style="width:100%; border:1px solid #E0D8C8; border-radius:12px; padding:14px 16px; font-size:15.5px; font-family:inherit; background:#FDFBF7; outline:none;">
+                  </div>
+                </div>
+                <div>
+                  <div style="font-size:13px; font-weight:700; margin-bottom:8px;">Phone *</div>
+                  <input autocomplete="tel" onInput="{{ setPhone }}" type="tel" placeholder="(000) 000-0000" style="width:100%; border:1px solid #E0D8C8; border-radius:12px; padding:14px 16px; font-size:15.5px; font-family:inherit; background:#FDFBF7; outline:none;">
+                </div>
+                <div>
+                  <div style="font-size:13px; font-weight:700; margin-bottom:8px;">Email *</div>
+                  <input autocomplete="email" onInput="{{ setEmail }}" type="email" placeholder="you@example.com" style="width:100%; border:1px solid #E0D8C8; border-radius:12px; padding:14px 16px; font-size:15.5px; font-family:inherit; background:#FDFBF7; outline:none;">
+                </div>
+                <div>
+                  <div style="font-size:13px; font-weight:700; margin-bottom:8px;">Which Sunday? *</div>
+                  <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                    <sc-for list="{{ sundayOptions }}" as="s" hint-placeholder-count="3">
+                      <button onClick="{{ s.onClick }}" style="flex:1 1 120px; border:1px solid {{ s.border }}; background:{{ s.bg }}; color:{{ s.color }}; border-radius:12px; padding:13px; font-size:15px; font-weight:600; font-family:inherit; cursor:pointer;">{{ s.label }}</button>
+                    </sc-for>
+                  </div>
+                </div>
+                <div>
+                  <div style="font-size:13px; font-weight:700; margin-bottom:8px;">Bringing kids? *</div>
+                  <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                    <button onClick="{{ pickKidsYes }}" style="flex:1 1 120px; border:1px solid {{ kidsYesBorder }}; background:{{ kidsYesBg }}; color:{{ kidsYesColor }}; border-radius:12px; padding:13px; font-size:15px; font-weight:600; font-family:inherit; cursor:pointer;">Yes</button>
+                    <button onClick="{{ pickKidsNo }}" style="flex:1 1 120px; border:1px solid {{ kidsNoBorder }}; background:{{ kidsNoBg }}; color:{{ kidsNoColor }}; border-radius:12px; padding:13px; font-size:15px; font-weight:600; font-family:inherit; cursor:pointer;">No</button>
+                  </div>
+                </div>
+                <sc-if value="{{ bringingKids }}" hint-placeholder-val="{{ false }}">
+                  <div>
+                    <div style="font-size:13px; font-weight:700; margin-bottom:8px;">Ages of children</div>
+                    <input onInput="{{ setKidAges }}" placeholder="e.g. 3, 7, 10" style="width:100%; border:1px solid #E0D8C8; border-radius:12px; padding:14px 16px; font-size:15.5px; font-family:inherit; background:#FDFBF7; outline:none;">
+                  </div>
+                </sc-if>
+                <div>
+                  <div style="font-size:13px; font-weight:700; margin-bottom:8px;">How did you hear about Citipointe?</div>
+                  <input onInput="{{ setHowDid }}" placeholder="Optional" style="width:100%; border:1px solid #E0D8C8; border-radius:12px; padding:14px 16px; font-size:15.5px; font-family:inherit; background:#FDFBF7; outline:none;">
+                </div>
+                <sc-if value="{{ formError }}" hint-placeholder-val="{{ false }}">
+                  <div style="font-size:13.5px; color:#A4462D; text-align:center;">{{ formError }}</div>
+                </sc-if>
+                <button onClick="{{ submit }}" style="background:#191713; color:#FFFFFF; border:none; font-weight:700; font-size:16px; padding:17px; border-radius:100px; font-family:inherit; cursor:pointer; margin-top:6px;">{{ submitLabel }}</button>
+              </div>
+            </sc-if>
+            <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
+              <div style="text-align:center; padding:34px 8px;">
+                <div style="font-family:'Minion Pro', Georgia, serif; font-style:italic; font-size:26px; margin-bottom:12px;">See you Sunday.</div>
+                <p style="font-size:15.5px; line-height:1.7; color:#6E6759; margin:0;">We'll be in touch to confirm the details and someone will be looking out for you at the {{ l.name }} location.</p>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div style="max-width:1100px; margin:0 auto; padding:0 clamp(20px,4vw,56px) clamp(48px,7vw,80px);">
+      <div style="background:#FFFFFF; border:1px solid #ECE5D8; border-radius:22px; padding:clamp(28px,4vw,44px); display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:24px 40px;">
+        <div>
+          <div style="font-size:12px; letter-spacing:2.5px; font-weight:700; color:#8A8172; text-transform:uppercase; margin-bottom:12px;">Contact</div>
+          <div style="font-weight:800; font-size:20px; letter-spacing:-0.3px; margin-bottom:8px;">{{ l.formal }}</div>
+          <div style="font-size:15px; line-height:1.7; color:#6E6759;">{{ venueLine }}<br>Sunday service: {{ l.time }} ({{ l.tzName }})</div>
+        </div>
+        <div style="font-size:15px; line-height:2; color:#6E6759;">
+          <div><strong style="color:#191713;">Phone:</strong> <sc-if value="{{ l.contact.phone }}" hint-placeholder-val="{{ true }}"><a href="{{ telHref }}" style="color:#6E6759;">{{ l.contact.phone }}</a></sc-if><sc-if value="{{ l.contact.phoneTbc }}" hint-placeholder-val="{{ false }}"><span style="display:inline-block; font-size:10.5px; font-weight:700; letter-spacing:1.5px; color:#8A6D3B; background:#F3E7D8; border:1px dashed #C9A96E; border-radius:100px; padding:2px 9px; margin-right:6px;">TBC</span><span style="color:#8A6D3B; font-style:italic;">{{ l.contact.phoneTbc }}</span></sc-if></div>
+          <div><strong style="color:#191713;">Email:</strong> <sc-if value="{{ l.contact.email }}" hint-placeholder-val="{{ true }}"><a href="{{ mailHref }}" style="color:#6E6759;">{{ l.contact.email }}</a></sc-if><sc-if value="{{ l.contact.emailTbc }}" hint-placeholder-val="{{ false }}"><span style="display:inline-block; font-size:10.5px; font-weight:700; letter-spacing:1.5px; color:#8A6D3B; background:#F3E7D8; border:1px dashed #C9A96E; border-radius:100px; padding:2px 9px; margin-right:6px;">TBC</span><span style="color:#8A6D3B; font-style:italic;">{{ l.contact.emailTbc }}</span></sc-if></div>
+          <sc-if value="{{ l.contact.instagram }}" hint-placeholder-val="{{ true }}"><div><strong style="color:#191713;">Instagram:</strong> <a href="{{ igHref }}" target="_blank" rel="noopener" style="color:#6E6759;">@{{ l.contact.instagram }}</a></div></sc-if>
+          <sc-if value="{{ l.contact.hoursTbc }}" hint-placeholder-val="{{ false }}"><div><strong style="color:#191713;">Office hours:</strong> <span style="display:inline-block; font-size:10.5px; font-weight:700; letter-spacing:1.5px; color:#8A6D3B; background:#F3E7D8; border:1px dashed #C9A96E; border-radius:100px; padding:2px 9px;">TBC</span></div></sc-if>
+        </div>
+      </div>
+    </div>
+
+    <!-- OTHER LOCATIONS -->
+    <div style="border-top:1px solid #ECE5D8; background:#F6F1E8;">
+      <div style="max-width:1100px; margin:0 auto; padding:clamp(40px,6vw,64px) clamp(20px,4vw,56px);">
+        <div style="font-size:12px; letter-spacing:2.5px; font-weight:700; color:#8A8172; text-transform:uppercase; margin-bottom:18px; text-align:center;">Other locations</div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px;">
+          <sc-for list="{{ others }}" as="o" hint-placeholder-count="2">
+            <a href="{{ o.href }}" style="background:#FFFFFF; border:1px solid #ECE5D8; border-radius:22px; padding:22px 26px; text-decoration:none; color:#191713; display:flex; justify-content:space-between; align-items:center; gap:12px;">
+              <span><span style="display:block; font-weight:800; font-size:18px;">{{ o.name }}, {{ o.state }}</span><span style="display:block; font-size:14px; color:#6E6759; margin-top:3px;">{{ o.whenTz }}</span></span>
+              <span style="font-weight:700;">&rarr;</span>
+            </a>
+          </sc-for>
+        </div>
+        <div style="text-align:center; margin-top:20px;"><a href="/locations" style="font-size:14px; font-weight:700; text-decoration:none;">All locations &rarr;</a></div>
+      </div>
+    </div>
+
+  </sc-if>
+
+  <!-- FOOTER -->
+  <div style="border-top:1px solid #ECE5D8;">
+    <div style="max-width:1240px; margin:0 auto; padding:40px clamp(20px,4vw,56px); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;">
+      <a href="/"><img src="/assets/cp-logo-horizontal-black.png" alt="Citipointe Church" style="height:28px; width:auto; display:block;"></a>
+      <div style="display:flex; gap:12px 32px; font-size:14px; flex-wrap:wrap;">
+        <a href="/locations" style="color:#6E6759; text-decoration:none;">Locations</a>
+        <a href="/heartbeat" style="color:#6E6759; text-decoration:none;">Heartbeat</a>
+        <a href="/lifegroups" style="color:#6E6759; text-decoration:none;">Lifegroups</a>
+        <a href="/join-a-team" style="color:#6E6759; text-decoration:none;">Join a Team</a>
+      </div>
+      <div style="font-size:13px; color:#B0A897; flex:1 1 100%;">&copy; 2026 Citipointe Church &middot; Part of the global Citipointe family &middot; <a href="https://citipointechurch.com" target="_blank" rel="noopener" style="color:#B0A897;">citipointechurch.com</a></div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { locs: null, kids: '', first: '', last: '', phone: '', email: '', date: 0, kidAges: '', howDid: '', error: '', sending: false, submitted: false };
+
+  componentDidMount() {
+    import('/locations-data.js').then(m => {
+      this.setState({ locs: m.default });
+      const l = this.current(m.default);
+      if (l) document.title = `${l.formal} | ${l.whenTz}`;
+    }).catch(() => this.setState({ locs: [] }));
+  }
+
+  slug() {
+    const q = new URLSearchParams(location.search).get('l');
+    if (q) return q.toLowerCase();
+    const m = location.pathname.match(/\/locations\/([a-z-]+)/i);
+    return m ? m[1].toLowerCase() : '';
+  }
+
+  current(locs) { return (locs || []).find(x => x.slug === this.slug()); }
+
+  nextSundays(n) {
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const d = new Date(today);
+    d.setDate(d.getDate() + ((7 - d.getDay()) % 7 || 7));
+    const out = [];
+    for (let i = 0; i < n; i++) { out.push(new Date(d)); d.setDate(d.getDate() + 7); }
+    return out;
+  }
+
+  // Same Jotform as the homepage plan-a-visit form, with campus fixed to this location.
+  submitToJotform(l) {
+    const s = this.state;
+    if (!s.first.trim() || !s.last.trim() || !s.phone.trim() || !s.email.trim() || !s.kids) {
+      this.setState({ error: 'Please fill in name, phone, email, and whether you’re bringing kids.' });
+      return;
+    }
+    this.setState({ error: '', sending: true });
+    const dt = this.nextSundays(3)[s.date] || this.nextSundays(3)[0];
+    const fd = new URLSearchParams();
+    fd.append('formID', '261978205313054');
+    fd.append('q2_q2_fullname0[first]', s.first.trim());
+    fd.append('q2_q2_fullname0[last]', s.last.trim());
+    fd.append('q3_q3_phone1[full]', s.phone.trim());
+    fd.append('q4_q4_email2', s.email.trim());
+    fd.append('q5_q5_dropdown3', l.name);
+    fd.append('q6_q6_radio4', s.kids);
+    fd.append('q7_q7_textbox5', s.kids === 'Yes' ? s.kidAges.trim() : '');
+    fd.append('q8_q8_datetime6[month]', String(dt.getMonth() + 1).padStart(2, '0'));
+    fd.append('q8_q8_datetime6[day]', String(dt.getDate()).padStart(2, '0'));
+    fd.append('q8_q8_datetime6[year]', String(dt.getFullYear()));
+    fd.append('q13_howDid', s.howDid.trim());
+    fetch('https://submit.jotform.com/submit/261978205313054', { method: 'POST', mode: 'no-cors', body: fd })
+      .then(() => this.setState({ submitted: true, sending: false }))
+      .catch(() => this.setState({ sending: false, error: 'Something went wrong. Please try again, or email ' + (l.contact.email || 'us') + '.' }));
+  }
+
+  renderVals() {
+    const locs = this.state.locs;
+    const l = this.current(locs);
+    if (!locs || !l) return { ready: false, notFound: !!locs && !l, l: {}, leaders: [], others: [] };
+    const { kids, submitted, error, sending } = this.state;
+    const sel = '#191713', selC = '#FFFFFF', un = '#FDFBF7', unB = '#E0D8C8', unC = '#191713';
+    const kidsYes = kids === 'Yes';
+    return {
+      ready: true, notFound: false, l,
+      hasHero: !!l.hero, heroTbc: l.hero ? '' : (l.heroTbc || ''),
+      leaders: l.leaders.map(p => ({ ...p, noImg: !p.img })),
+      others: locs.filter(x => x.slug !== l.slug),
+      venueLine: l.venue.join(', '),
+      telHref: 'tel:' + (l.contact.phone || '').replace(/[^0-9]/g, ''),
+      mailHref: 'mailto:' + (l.contact.email || ''),
+      igHref: 'https://www.instagram.com/' + (l.contact.instagram || '') + '/',
+      hasForm: !!l.visitForm, noForm: !l.visitForm,
+      submitted, notSubmitted: !submitted,
+      formError: error || false,
+      submitLabel: sending ? 'Sending…' : 'Plan my visit',
+      submit: () => this.submitToJotform(l),
+      sundayOptions: this.nextSundays(3).map((d, i) => {
+        const on = this.state.date === i;
+        return { label: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }), bg: on ? sel : un, border: on ? sel : unB, color: on ? selC : unC, onClick: () => this.setState({ date: i }) };
+      }),
+      pickKidsYes: () => this.setState({ kids: 'Yes' }),
+      pickKidsNo: () => this.setState({ kids: 'No' }),
+      bringingKids: kidsYes,
+      kidsYesBg: kidsYes ? sel : un, kidsYesBorder: kidsYes ? sel : unB, kidsYesColor: kidsYes ? selC : unC,
+      kidsNoBg: kids === 'No' ? sel : un, kidsNoBorder: kids === 'No' ? sel : unB, kidsNoColor: kids === 'No' ? selC : unC,
+      setFirst: e => this.setState({ first: e.target.value }),
+      setLast: e => this.setState({ last: e.target.value }),
+      setPhone: e => this.setState({ phone: e.target.value }),
+      setEmail: e => this.setState({ email: e.target.value }),
+      setKidAges: e => this.setState({ kidAges: e.target.value }),
+      setHowDid: e => this.setState({ howDid: e.target.value }),
+    };
+  }
+}
+</script>
+</body>
+</html>
