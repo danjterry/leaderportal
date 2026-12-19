@@ -90,6 +90,15 @@
           </div>
 
           <div>
+            <label style="display:block; font-size:13px; font-weight:600; color:#4A443A; margin-bottom:8px;">How did you hear about us? <span style="font-weight:400; color:#9C927E;">(optional)</span></label>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <sc-for list="{{ heardOptions }}" as="h" hint-placeholder-count="5">
+                <div onClick="{{ h.onClick }}" style="{{ h.style }}">{{ h.label }}</div>
+              </sc-for>
+            </div>
+          </div>
+
+          <div>
             <label style="display:block; font-size:13px; font-weight:600; color:#4A443A; margin-bottom:8px;">Which of these sounds most like you?</label>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
               <sc-for list="{{ stageOptions }}" as="s" hint-placeholder-count="4">
@@ -134,7 +143,7 @@
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1440}}">
 class Component extends DCLogic {
   state = {
-    form: { first: '', last: '', dob: '', gender: '', mobile: '', email: '', campus: 'Nashville', stage: '', notes: '' },
+    form: { first: '', last: '', dob: '', gender: '', mobile: '', email: '', campus: 'Nashville', heard: '', stage: '', notes: '' },
     submitted: false, sending: false, error: '',
   };
 
@@ -143,7 +152,7 @@ class Component extends DCLogic {
     id: '262464183729061',
     name: 'q2_q2_fullname0', dob: 'q3_q3_datetime1', gender: 'q4_q4_radio2',
     phone: 'q5_q5_phone3', email: 'q6_q6_email4', campus: 'q7_q7_radio5',
-    stage: 'q8_q8_radio6', notes: 'q9_q9_textarea7',
+    heard: 'q11_howDid', stage: 'q8_q8_radio6', notes: 'q9_q9_textarea7',
   };
 
   stages = [
@@ -152,6 +161,9 @@ class Component extends DCLogic {
     'I have been coming a while but have not connected yet',
     'I am new to the area and looking for a church',
   ];
+
+  // "How did you hear about us?" dropdown (optional). Options VERIFIED against the live form 19 Dec 2026.
+  heardTypes = ['Friend or family', 'Social media', 'Google search', 'Drove by', 'Other'];
 
   chipStyle = (active) => `padding:12px 20px; border-radius:100px; font-size:14.5px; font-weight:600; cursor:pointer; user-select:none; border:1px solid ${active ? '#191713' : '#ECE5D8'}; background:${active ? '#191713' : '#FDFBF7'}; color:${active ? '#FFFFFF' : '#4A443A'};`;
 
@@ -191,6 +203,7 @@ class Component extends DCLogic {
     fd.append(`${f.phone}[full]`, form.mobile.trim());
     fd.append(f.email, form.email.trim());
     fd.append(f.campus, form.campus);
+    if (form.heard) fd.append(f.heard, form.heard);
     fd.append(f.stage, form.stage);
     fd.append(f.notes, form.notes.trim());
     fetch(`https://submit.jotform.com/submit/${f.id}`, { method: 'POST', mode: 'no-cors', body: fd })
@@ -210,6 +223,7 @@ class Component extends DCLogic {
       setNotes: this.setField('notes'),
       genderOptions: ['Male', 'Female'].map(label => ({ label, style: this.chipStyle(form.gender === label), onClick: this.setChip('gender', label) })),
       campusOptions: ['Nashville', 'Franklin'].map(label => ({ label, style: this.chipStyle(form.campus === label), onClick: this.setChip('campus', label) })),
+      heardOptions: this.heardTypes.map(label => ({ label, style: this.chipStyle(form.heard === label), onClick: this.setChip('heard', form.heard === label ? '' : label) })),
       stageOptions: this.stages.map(label => ({ label, style: this.chipStyle(form.stage === label), onClick: this.setChip('stage', label) })),
       formError: error || false,
       submitLabel: sending ? 'Sending\u2026' : "Let's connect",
@@ -217,7 +231,7 @@ class Component extends DCLogic {
       submitted,
       notSubmitted: !submitted,
       campusLabel: form.campus,
-      reset: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState(s => ({ submitted: false, error: '', form: { ...s.form, first: '', last: '', dob: '', gender: '', mobile: '', email: '', stage: '', notes: '' } })); },
+      reset: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState(s => ({ submitted: false, error: '', form: { ...s.form, first: '', last: '', dob: '', gender: '', mobile: '', email: '', heard: '', stage: '', notes: '' } })); },
     };
   }
 }
