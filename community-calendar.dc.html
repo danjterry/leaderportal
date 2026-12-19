@@ -9,7 +9,7 @@
 <x-dc>
 <helmet>
   <title>Community Calendar | Citipointe Church</title>
-  <script src="/calendar-events.js?v=20261213a"></script>
+  <script src="/calendar-events.js?v=20261219a"></script>
   <style>
     html { scroll-behavior: smooth; }
     body { margin: 0; background: #FDFBF7; font-family: 'Proxima Nova', 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
@@ -199,6 +199,7 @@ const RHYTHMS = [
   { name: 'Youth Society', cadence: 'Every Sunday', time: '6:00–8:30pm · Nashville', rule: { dow: 0, endHour: 21 }, href: '/communities#youth' },
   { name: 'Seniors Community', cadence: 'Every Wednesday', time: '12pm · Nashville', rule: { dow: 3, endHour: 13 }, href: '/communities#seniors' },
   { name: 'Moms & Tots', cadence: 'Every other Wednesday', time: '9:30–11:30am · Nashville', href: '/communities#moms-tots' },
+  { name: 'Churchwide Prayer & Intercession', cadence: 'Every Thursday', time: '6:30pm · Citipointe Church Nashville', rule: { dow: 4, endHour: 20 }, href: '/#visit' },
 ];
 
 const parse = s => { const [d, t] = s.split('T'); const [y, m, dd] = d.split('-').map(Number); const [h, mi] = (t || '0:0').split(':').map(Number); return new Date(y, m - 1, dd, h, mi); };
