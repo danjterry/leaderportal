@@ -9,6 +9,7 @@ window.CP_EVENTS = [
   { title: 'Awaken the Nations Worship Night', start: '2026-11-21T19:00', end: '2026-11-21T21:00', place: 'Citipointe Church Nashville', tag: 'church', href: 'https://www.awakenthenation.tv/events', hrefLabel: 'Learn more' },
   { title: 'Adult Christmas Party', start: '2026-12-05', place: 'Citipointe Church Nashville', tag: 'adults' },
   { title: 'Carols in the Square', start: '2026-12-12T16:00', end: '2026-12-12T18:00', place: 'Lenox Village Square', tag: 'church' },
+  { title: 'Christmas at Citipointe: Christmas Carols Celebration', start: '2026-12-20T10:00', place: 'Citipointe Church Nashville', tag: 'church' },
   { title: 'Serve with Red Frogs on NYE', start: '2026-12-31', place: 'New Year’s Eve', tag: 'church',
     href: 'https://form.jotform.com/263065070319049', hrefLabel: 'Register' },
   { title: 'Anointing with Oil', start: '2027-01-03', place: 'During service', tag: 'church' },
