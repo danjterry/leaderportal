@@ -468,7 +468,7 @@ class Component extends DCLogic {
   nextHeartbeatLabel() {
     const now = new Date();
     const second = (y, m) => { const d = new Date(y, m, 1); const off = (7 - d.getDay()) % 7; return new Date(y, m, 1 + off); };
-    const skip = ['2026-10']; // months with no Heartbeat (YYYY-MM)
+    const skip = ['2026-10', '2027-01']; // months with no Heartbeat (YYYY-MM)
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     let d, k = 0;
     do { d = second(now.getFullYear(), now.getMonth() + k++); } while (d < today || skip.includes(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0')));
