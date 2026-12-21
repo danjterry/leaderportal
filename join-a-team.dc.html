@@ -302,7 +302,8 @@ class Component extends DCLogic {
     today.setHours(0, 0, 0, 0);
     let y = today.getFullYear(), m = today.getMonth();
     let d = this.secondSunday(y, m);
-    if (d < today) { m++; if (m > 11) { m = 0; y++; } d = this.secondSunday(y, m); }
+    const skip = ['2026-10', '2027-01']; // months with no Heartbeat (YYYY-MM)
+    while (d < today || skip.includes(y + '-' + String(m + 1).padStart(2, '0'))) { m++; if (m > 11) { m = 0; y++; } d = this.secondSunday(y, m); }
     return d;
   }
 
