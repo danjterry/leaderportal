@@ -58,7 +58,7 @@
     <sc-for list="{{ locations }}" as="l" hint-placeholder-count="2">
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 18px;">
         <div>
-          <div style="font-weight:800; font-size:20px; letter-spacing:-0.3px;">{{ l.name }} <span style="font-family:'Minion Pro', Georgia, serif; font-style:italic; font-weight:400; font-size:18px; color:#6E6759;">{{ l.time }}</span></div>
+          <div style="font-weight:800; font-size:20px; letter-spacing:-0.3px;"><a href="{{ l.page }}" style="color:#191713; text-decoration:none;" style-hover="text-decoration:underline;">{{ l.name }}</a> <span style="font-family:'Minion Pro', Georgia, serif; font-style:italic; font-weight:400; font-size:18px; color:#6E6759;">{{ l.time }}</span></div>
           <div style="font-size:14.5px; color:#6E6759; margin-top:3px; line-height:1.5;">{{ l.venue }}</div>
         </div>
         <a href="{{ l.map }}" target="_blank" style="flex:none; border:1px solid #E0D8C8; color:#191713; font-weight:600; font-size:14px; padding:12px 22px; border-radius:100px; text-decoration:none;">Directions</a>
@@ -411,8 +411,22 @@ class Component extends DCLogic {
   // ── Sunday sermons: paste your YouTube Data API v3 key between the quotes below ──
   YT_API_KEY = 'AIzaSyCNzM-X8ot4tAKGdvmEZn-SCQa0EVBTWaU';
   YT_UPLOADS = 'UUHlB-nLPdshLHHt_PH7PJ9w'; // Citipointe Church Nashville uploads playlist
-  state = { campus: 'Nashville', submitted: false, kids: '', first: '', last: '', phone: '', email: '', date: 0, kidAges: '', howDid: '', error: '', sending: false, sermonsStatus: 'pending', sermons: [], activeVideo: '' };
+  // /franklin links here with ?campus=franklin so the form opens on the right campus
+  state = { campus: /[?&]campus=franklin\b/i.test(window.location.search) ? 'Franklin' : 'Nashville', submitted: false, kids: '', first: '', last: '', phone: '', email: '', date: 0, kidAges: '', howDid: '', error: '', sending: false, sermonsStatus: 'pending', sermons: [], activeVideo: '' };
+  // The page renders after load, so the browser misses links like /#visit. Scroll there once
+  // the section exists, and again as content above it settles, unless the visitor has moved.
+  scrollToHash() {
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    let moved = false;
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(t => window.addEventListener(t, () => { moved = true; }, { once: true, passive: true }));
+    [0, 500, 1500].forEach(ms => setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el && !moved) el.scrollIntoView();
+    }, ms));
+  }
   componentDidMount() {
+    this.scrollToHash();
     if (!window.CP_EVENTS) this._evT = setInterval(() => { if (window.CP_EVENTS) { clearInterval(this._evT); this.forceUpdate(); } }, 100);
     const key = this.YT_API_KEY;
     if (!key) { this.setState({ sermonsStatus: 'failed' }); return; }
@@ -569,8 +583,8 @@ class Component extends DCLogic {
       nashBg: nash ? sel : un, nashBorder: nash ? sel : unB, nashColor: nash ? selC : unC,
       frankBg: !nash ? sel : un, frankBorder: !nash ? sel : unB, frankColor: !nash ? selC : unC,
       locations: [
-        { name: 'Nashville, TN', time: 'Sundays at 10am', venue: '7533 Lords Chapel Drive, Nashville, TN', map: 'https://www.google.com/maps/search/?api=1&query=7533+Lords+Chapel+Drive+Nashville+TN' },
-        { name: 'Franklin, TN', time: 'Sundays at 11am', venue: 'Expression City Theatre — 1724a General George Patton Dr, Brentwood, TN 37027', map: 'https://www.google.com/maps/search/?api=1&query=1724a+General+George+Patton+Dr+Brentwood+TN' }
+        { name: 'Nashville, TN', page: '/nashville', time: 'Sundays at 10am', venue: '7533 Lords Chapel Drive, Nashville, TN', map: 'https://www.google.com/maps/search/?api=1&query=7533+Lords+Chapel+Drive+Nashville+TN' },
+        { name: 'Franklin, TN', page: '/franklin', time: 'Sundays at 11am', venue: 'Expression City Theatre — 1724a General George Patton Dr, Brentwood, TN 37027', map: 'https://www.google.com/maps/search/?api=1&query=1724a+General+George+Patton+Dr+Brentwood+TN' }
       ],
       nextHeartbeat: this.nextHeartbeatLabel(),
       nextBaptism: this.nextBaptismLabel(),
