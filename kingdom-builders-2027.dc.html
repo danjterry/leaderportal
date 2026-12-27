@@ -65,17 +65,34 @@
     .kb .hero .top { position: relative; display: flex; justify-content: space-between; gap: 20px; padding: 30px clamp(22px,5vw,56px) 0; color: var(--cream); }
     .kb .hero .top.label { color: var(--cream); }
     .kb .hero .mid { position: relative; padding: clamp(28px,5vh,56px) 22px 0; }
-    .kb .hero h1 { font-size: clamp(84px, 13.2vw, 212px); line-height: .84; letter-spacing: -.035em; }
+    .kb .hero h1 { font-size: clamp(84px, min(15.8vw, 38svh), 340px); line-height: .84; letter-spacing: -.035em; }
     .kb .hero .foot { position: relative; margin-top: auto; padding: 32px 22px clamp(36px,6vh,64px); }
     .kb .hero .year { font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(76px, 8.4vw, 124px); line-height: 1; letter-spacing: -.035em; }
     .kb .hero .tag { font-size: clamp(16px,1.5vw,20px); margin: 6px 0 24px; color: var(--cream); }
     .kb .acts { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
 
-    .kb .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; filter: blur(2.5px); }
-    .kb .hero.live { cursor: grab; touch-action: pan-y; background: linear-gradient(180deg, #17405F 0%, #1D4C6C 14%, #2E6A84 34%, #58929A 45%, #88B0A4 54%, #B2BA9A 59%, #CD9E74 62%, #CE7C4C 66%, #C4683A 73%, #9E4C2C 80%, #5C342A 87%, #262A36 93%, #102A40 100%); }
+    .kb .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .kb .hero:not(.live) canvas { display: none; }
+    .kb .hero.live { cursor: grab; touch-action: pan-y; background: #102A40; }
+    .kb .hero h1 span, .kb .hero h1 em { display: inline-block; }
+    .kb .hint { display: none; }
+    /* With motion on, the hero stays put while the page scrolls the camera through the globe, and the verse arrives in the same sky */
+    .kb.fly { --bar: calc(100lvh - 100svh); } /* phone browser bar */
+    .kb.fly .flight { height: 380lvh; }
+    .kb.fly .hero { position: sticky; top: 0; height: 100lvh; min-height: 0; }
+    .kb.fly .hero .foot { padding-bottom: calc(64px + clamp(48px,8vh,84px) + var(--bar)); }
+    .kb.fly .hint { display: block; position: absolute; left: 0; right: 0; bottom: calc(84px + var(--bar)); font-size: 12px; color: var(--cream); pointer-events: none; }
+    .kb.fly .arrive { margin-top: -100lvh; min-height: 100lvh; display: flex; align-items: center; background: none; pointer-events: none; }
+    .kb.fly .arrive::before { display: none; }
+    .kb .hero.live::before { z-index: 1; }
+    .kb .hero.live > div { z-index: 2; }
+    .kb.fly .arrive .wrap { width: 100%; }
+    .kb .hero.live .year { text-shadow: 0 0 .3em rgba(122,48,18,.45); }
+    .kb .hero.live .tag { text-shadow: 0 0 14px rgba(92,38,18,.8); }
     .kb .hero.live .top, .kb .hero.live .mid, .kb .hero.live .foot { user-select: none; -webkit-user-select: none; }
-    .kb .motion { position: absolute; z-index: 2; right: clamp(16px,3vw,40px); bottom: clamp(16px,3vw,36px); width: 44px; height: 44px; display: none; place-items: center; padding: 0; border-radius: 50%; border: 1px solid rgba(241,235,217,.6); background: rgba(16,42,64,.45); color: var(--cream); cursor: pointer; }
+    .kb .motion { position: absolute; z-index: 3; right: clamp(16px,3vw,40px); bottom: clamp(16px,3vw,36px); width: 44px; height: 44px; display: none; place-items: center; padding: 0; border-radius: 50%; border: 1px solid rgba(241,235,217,.6); background: rgba(16,42,64,.45); color: var(--cream); cursor: pointer; }
     .kb .motion.ready { display: grid; }
+    .kb.fly .motion { bottom: calc(88px + var(--bar)); }
     .kb .motion:hover { background: rgba(16,42,64,.8); }
     .kb button:focus-visible { outline: 3px solid #F5C49C; outline-offset: 4px; }
     .kb .i-play, .kb.paused .i-pause { display: none; }
@@ -199,7 +216,7 @@
       .kb .earth.live .spots { order: 2; margin-top: 0; }
       .kb .earth.live .spot .more { min-height: 108px; }
       .kb .hero { background-image: url('/assets/kb27/globe-mobile.webp'); }
-      .kb .hero h1 { font-size: clamp(84px, 25vw, 176px); line-height: .96; }
+      .kb .hero h1 { font-size: clamp(84px, 31vw, 250px); line-height: .94; }
       .kb .hero h1 span { display: block; }
       .kb .cols, .kb .mission, .kb .side, .kb .steps, .kb .index, .kb .soon, .kb .three { grid-template-columns: minmax(0,1fr); }
       .kb .letter { columns: 1; }
@@ -218,7 +235,7 @@
       .kb .shots.a img:first-child { aspect-ratio: 1.4; }
       .kb .hero .acts .btn { padding: 16px 26px; }
       .kb .sum { font-size: 30vw; }
-      .kb .hero.live .foot { padding-bottom: 84px; }
+      .kb.fly .hero .foot { padding-bottom: calc(142px + var(--bar)); }
       .kb .earth.live .spot .more { min-height: 172px; }
     }
   </style>
@@ -229,6 +246,7 @@
 <main class="kb">
 
   <!-- HERO -->
+  <div class="flight">
   <section class="hero grain">
     <canvas aria-hidden="true"></canvas>
     <button type="button" class="motion" aria-pressed="false" aria-label="Pause motion"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M4 2.500h3v11H4zM9 2.500h3v11H9z"></path><path class="i-play" d="M4.500 2.500v11l9-5.500z"></path></svg></button>
@@ -242,10 +260,12 @@
         <a class="btn line" href="#give">Give</a>
       </div>
     </div>
+    <div class="hint label" aria-hidden="true">Scroll</div>
   </section>
+  </div>
 
   <!-- SCRIPTURE -->
-  <section class="night grain">
+  <section class="night grain arrive">
     <div class="wrap">
       <div class="verse">
         <blockquote><span>“Call</span> <span>to</span> <span>Me,</span> <span>and</span> <span>I</span> <span>will</span> <span>answer</span> <span>you,</span> <span>and</span> <span>show</span> <span>you</span> <em><span>great</span> <span>and</span> <span>mighty</span> <span>things,</span></em> <span>which</span> <span>you</span> <span>do</span> <span>not</span> <span>know.”</span></blockquote>
@@ -595,7 +615,7 @@ class Component extends DCLogic {
   componentDidMount() {
     // Motion lives in kb27.js; bump ?v= when it changes.
     const s = document.createElement('script');
-    s.src = '/kb27.js?v=1';
+    s.src = '/kb27.js?v=2';
     document.body.appendChild(s);
   }
   renderVals() { return {}; }

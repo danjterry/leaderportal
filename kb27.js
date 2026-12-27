@@ -1,4 +1,4 @@
-/* Motion for /kingdom-builders-2027. No libraries: two canvas globes, scroll reveals, goal count-up.
+/* Motion for /kingdom-builders-2027. No libraries: a WebGL hero, a canvas globe, scroll reveals, goal count-up.
    The page is complete without this file. Visitors who prefer reduced motion get still versions,
    and the pause button in the hero stops everything that moves on its own. */
 (function () {
@@ -55,105 +55,200 @@
     return { w: w, h: h };
   }
 
-  /* ---------- Hero: the booklet's wire globe, turning in 3D ---------- */
+  /* ---------- Hero: sunrise, then a flight through the booklet's wire globe (WebGL) ----------
+     Scrolling through .flight drives the camera: toward the globe, between its wires, then up into the night sky. */
+  var SKY = [[0, '17405F'], [0.14, '1D4C6C'], [0.34, '2E6A84'], [0.45, '58929A'], [0.54, '88B0A4'], [0.59, 'B2BA9A'], [0.62, 'CD9E74'],
+    [0.66, 'CE7C4C'], [0.73, 'C4683A'], [0.8, '9E4C2C'], [0.87, '5C342A'], [0.93, '262A36'], [1, '102A40']];
+  function hex(c) { return 'vec3(' + [0, 2, 4].map(function (i) { return (parseInt(c.substr(i, 2), 16) / 255).toFixed(4); }).join(',') + ')'; }
+  var HEAD = 'precision highp float;';
+  var SHADERS = {
+    sky: ['attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}',
+      'varying vec2 v;uniform float lift,night,sun,aspect;uniform vec2 at;void main(){float t=1.-v.y-lift;vec3 c=' + hex('102A40') + ';' +
+      'c=mix(c,' + hex(SKY[0][1]) + ',smoothstep(-.55,0.,t));' +
+      SKY.slice(1).map(function (s, i) { return 'c=mix(c,' + hex(s[1]) + ',clamp((t-' + SKY[i][0].toFixed(3) + ')/' + (s[0] - SKY[i][0]).toFixed(3) + ',0.,1.));'; }).join('') +
+      'vec2 d=(vec2(v.x,1.-v.y)-at-vec2(0.,lift))*vec2(aspect,1.);float r=dot(d,d);c=mix(c,vec3(.93,.52,.27),sun*.5*exp(-r*11.));c=mix(c,vec3(.98,.72,.47),sun*.42*exp(-r*46.));' +
+      'gl_FragColor=vec4(mix(c,' + hex('102A40') + ',night),1.);}'],
+    wire: ['attribute vec3 c,n;attribute vec2 k;uniform vec4 rot;uniform vec2 pitch,off,foc;uniform float dist,ring,rad;varying vec3 vn,ve;varying vec2 vk;varying float vz;' +
+      'vec3 turn(vec3 q){float x=q.x*rot.x+q.z*rot.y,z=q.z*rot.x-q.x*rot.y;return vec3(x,q.y*rot.z-z*rot.w,q.y*rot.w+z*rot.z);}' +
+      'void main(){vec3 o,m;if(ring>0.){o=vec3(c.xy*sqrt(1.-ring*ring),ring);m=n;}else{o=turn(c);m=turn(n);}vz=o.z;o+=m*rad;o.z-=dist;' +
+      'vec3 e=vec3(o.x,o.y*pitch.x+o.z*pitch.y,o.z*pitch.x-o.y*pitch.y);vn=vec3(m.x,m.y*pitch.x+m.z*pitch.y,m.z*pitch.x-m.y*pitch.y);ve=e;vk=k;' +
+      'float d=-e.z;gl_Position=vec4(e.xy*foc+off*d,d*1.002-.02,d);}',
+      'uniform vec2 size,band;uniform float side,cut,fade,glow,time,near,amt;varying vec3 vn,ve;varying vec2 vk;varying float vz;' +
+      'void main(){if(side*(vz-cut)<0.)discard;vec3 N=normalize(vn);float f=dot(N,normalize(-ve));if(f<=0.)discard;float y=1.-gl_FragCoord.y/size.y;float u=(y-band.x)/(band.y);' +
+      'vec3 c=mix(' + hex('0A121A') + ',' + hex('1A303A') + ',smoothstep(-.3,0.,u));c=mix(c,' + hex('989C82') + ',smoothstep(0.,.2,u));c=mix(c,' + hex('ACA07A') + ',smoothstep(.2,.38,u));c=mix(c,' + hex('8E6846') + ',smoothstep(.38,.58,u));' +
+      'float a=smoothstep(.06,.86,f)*(1.-smoothstep(.55,.92,u));' +
+      'float up=clamp(N.y*.5+.5,0.,1.);c+=vec3(.5,.3,.16)*pow(1.-f,2.)*(1.-up)*(.5+glow)+vec3(.1,.17,.2)*pow(up,4.)*(1.-f)*.8;' +
+      'float w=fract(vk.x*2.-time*.16+vk.y*.37);float s=exp(-(1.-w)*26.)+exp(-w*90.);c+=vec3(1.,.72,.42)*s*(.75+glow)*f;a=max(a,s*.8*f*amt);' +
+      'gl_FragColor=vec4(c,a*fade*smoothstep(.04,near,-ve.z));}'],
+    spark: ['attribute vec4 r;uniform vec2 foc,off;uniform float time,go,px,rise;varying float va;' +
+      'void main(){float z=mod(r.z*5.-go,5.)+.12;vec3 q=vec3((r.x-.5)*6.5+sin(time*.25+r.w*40.)*.08,mod(r.y*5.+time*(.03+.05*r.w)-rise,5.)-2.5,-z);' +
+      'gl_Position=vec4(q.xy*foc+off*z*.15,0.,z);gl_PointSize=clamp((.005+.014*r.w*r.w*r.w)*px/z,1.6,26.);va=smoothstep(.12,.6,z)*(1.-smoothstep(3.2,5.,z))*(.55+.45*sin(time*(.6+r.w)+r.x*50.));}',
+      'uniform float amt;varying float va;void main(){float d=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(1.,.86,.66,va*amt*pow(max(0.,1.-d),1.6));}']
+  };
+
   function heroGlobe() {
-    var hero = $('.hero'), cv = $('.hero canvas');
-    var cx = cv && cv.getContext('2d');
-    if (!cx) return;
-    var mid = $('.mid', hero), foot = $('.foot', hero), year = $('.year', hero);
-    var yaw = 0.26, spin = 0, tilt = 0.27, aim = 0.27, CAM = 3.1;
-    var SCALE = 0.6; // drawn small and scaled up: soft edges like the booklet, and cheap
+    var flight = $('.flight'), hero = $('.hero'), cv = $('.hero canvas');
+    var gl = cv && cv.getContext('webgl', { alpha: false, depth: false, antialias: true });
+    if (!gl) return; // the still globe stays in place
+    var mid = $('.mid', hero), foot = $('.foot', hero), year = $('.year', hero), tag = $('.tag', hero), acts = $('.acts', hero), labels = $('.top', hero);
+    var one = $('h1 span', hero), two = $('h1 em', hero), hint = $('.hint', hero);
 
-    // Unit-sphere lines: 12 half meridians and 3 parallels
-    var lines = [], i, j, pts, a, b;
-    for (i = 0; i < 12; i++) {
-      for (pts = [], j = 0; j <= 44; j++) { a = i * TAU / 12; b = (j / 44 - 0.5) * Math.PI; pts.push([Math.cos(b) * Math.sin(a), Math.sin(b), Math.cos(b) * Math.cos(a)]); }
-      lines.push(pts);
+    var prog = {};
+    for (var name in SHADERS) {
+      var P = gl.createProgram();
+      SHADERS[name].forEach(function (src, n) {
+        var sh = gl.createShader(n ? gl.FRAGMENT_SHADER : gl.VERTEX_SHADER);
+        gl.shaderSource(sh, HEAD + src); gl.compileShader(sh); gl.attachShader(P, sh);
+      });
+      gl.linkProgram(P);
+      if (!gl.getProgramParameter(P, gl.LINK_STATUS)) return;
+      var u = {}, count = gl.getProgramParameter(P, gl.ACTIVE_UNIFORMS), n;
+      for (n = 0; n < count; n++) { var info = gl.getActiveUniform(P, n); u[info.name] = gl.getUniformLocation(P, info.name); }
+      prog[name] = { p: P, u: u };
     }
-    [24, -10, -44].forEach(function (lat) {
-      for (pts = [], j = 0; j <= 88; j++) { a = j * TAU / 88; b = lat * RAD; pts.push([Math.cos(b) * Math.sin(a), Math.sin(b), Math.cos(b) * Math.cos(a)]); }
-      lines.push(pts);
-    });
+    function set(g, values) {
+      for (var key in values) { var v = values[key]; if (v.length) gl['uniform' + v.length + 'fv'](g.u[key], v); else gl.uniform1f(g.u[key], v); }
+    }
+    function buffer(data, kind) { var b = gl.createBuffer(); gl.bindBuffer(kind || gl.ARRAY_BUFFER, b); gl.bufferData(kind || gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); return b; }
+    function attribs(g, buf, list, stride) {
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      var offset = 0;
+      list.forEach(function (it) { var l = gl.getAttribLocation(g.p, it[0]); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, it[1], gl.FLOAT, false, stride * 4, offset * 4); offset += it[1]; });
+    }
 
-    hero.classList.add('live');
+    // Tubes: the outer ring first, then 6 full meridians and 3 parallels
+    var verts = [], idx = [], SEG = 128, SIDE = 10, i, j, k, id = 0;
+    function tube(center, normal) {
+      var base = verts.length / 8;
+      for (i = 0; i <= SEG; i++) for (j = 0; j <= SIDE; j++) {
+        var a = i / SEG * TAU, b = j / SIDE * TAU, c = center(a), o = normal(a), up = c.up, s = Math.sin(b), q = Math.cos(b);
+        verts.push(c[0], c[1], c[2], o[0] * q + up[0] * s, o[1] * q + up[1] * s, o[2] * q + up[2] * s, i / SEG, id);
+        if (i < SEG && j < SIDE) { k = base + i * (SIDE + 1) + j; idx.push(k, k + 1, k + SIDE + 1, k + 1, k + SIDE + 2, k + SIDE + 1); }
+      }
+      id++;
+    }
+    var flat = function (a) { var c = [Math.sin(a), Math.cos(a), 0]; c.up = [0, 0, 1]; return c; };
+    tube(flat, flat);
+    var RING = idx.length;
+    for (var m = 0; m < 6; m++) (function (t) {
+      var f = function (a) { var c = [Math.sin(a) * Math.sin(t), Math.cos(a), Math.sin(a) * Math.cos(t)]; c.up = [Math.cos(t), 0, -Math.sin(t)]; return c; };
+      tube(f, f);
+    })(m * Math.PI / 6);
+    [24, -10, -44].forEach(function (lat) {
+      var h = Math.sin(lat * RAD), r = Math.cos(lat * RAD);
+      tube(function (a) { var c = [Math.sin(a) * r, h, Math.cos(a) * r]; c.up = [0, 1, 0]; return c; }, function (a) { return [Math.sin(a), 0, Math.cos(a)]; });
+    });
+    var vb = buffer(new Float32Array(verts)), ib = buffer(new Uint16Array(idx), gl.ELEMENT_ARRAY_BUFFER), quad = buffer(new Float32Array([-1, -1, 3, -1, -1, 3]));
+    var SPARKS = 480, dust = [], seed = 7;
+    for (i = 0; i < SPARKS * 4; i++) { seed = (seed * 16807) % 2147483647; dust.push(seed / 2147483647); }
+    var sb = buffer(new Float32Array(dust));
+
+    var CAM = 3.1, yaw = 0.26, spin = 0, tilt = 0.27, aim = 0.27, mx = 0, my = 0, px = 0, clock = 0, born = still ? 9 : 0, flown = 0, dead = false, pace = 0.016, frames = 0, detail = 1;
+    var ramp = function (v, a, b) { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); };
+    var mix = function (a, b, t) { return a + (b - a) * t; };
+    var tall = window.matchMedia('(min-height: 600px)');
+    function mode() { root.classList.toggle('fly', !still && !dead && tall.matches); }
+    hero.classList.add('live'); mode();
+    if (tall.addEventListener) tall.addEventListener('change', mode);
+    cv.addEventListener('webglcontextlost', function () { dead = true; hero.classList.remove('live'); mode(); place(0, 0, 0); });
+
+    // Words and buttons travel with the camera. Transforms only, so nothing reflows.
+    function place(p, w, h) {
+      var split = ramp(p, 0.02, 0.36), out = 1 - ramp(p, 0.16, 0.34), stack = w <= 820;
+      var shift = split * w * (stack ? 0.7 : 0.62), grow = 1 + split * 1.5;
+      one.style.transform = p ? 'translate(' + -shift + 'px,' + -split * h * (stack ? 0.16 : 0.1) + 'px) scale(' + grow + ')' : '';
+      two.style.transform = p ? 'translate(' + shift + 'px,' + split * h * (stack ? 0.02 : -0.1) + 'px) scale(' + grow + ')' : '';
+      mid.style.opacity = p ? out : '';
+      var gone = 1 - ramp(p, 0.015, 0.09);
+      acts.style.opacity = labels.style.opacity = p ? gone : '';
+      if (hint) hint.style.opacity = p ? gone : '';
+      acts.style.visibility = gone < 0.02 ? 'hidden' : '';
+      var y = ramp(p, 0.08, 0.42), leave = ramp(p, 0.56, 0.74), yh = year.offsetHeight, yw = yh * 1.55;
+      var big = p ? Math.min(w * 0.86 / yw, h * 0.62 / yh) : 1, s = mix(1, big, y) * (1 + leave * 1.4);
+      var yc = foot.offsetTop + year.offsetTop + yh / 2, to = h * 0.47;
+      year.style.transform = p ? 'translateY(' + (to - yc) * y + 'px) scale(' + s + ')' : '';
+      var tc = foot.offsetTop + tag.offsetTop + tag.offsetHeight / 2, ts = mix(1, stack ? 1.25 : 1.7, y);
+      tag.style.transform = p ? 'translateY(' + (to + yh * big * 0.45 + 34 - tc) * y + 'px) scale(' + ts + ')' : '';
+      year.style.opacity = tag.style.opacity = p ? 1 - ramp(p, 0.58, 0.7) : '';
+    }
 
     function draw(dt) {
-      var s = fit(cv, SCALE), w = s.w, h = s.h;
+      var w = hero.clientWidth, h = hero.clientHeight;
+      // Slower devices get a softer picture instead of a choppy one
+      pace += (dt - pace) * 0.05;
+      if (++frames > 60 && pace > 0.03 && detail > 0.5) { detail *= 0.75; frames = 0; }
+      fit(cv, Math.min(w <= 820 ? 2 : 1.5, window.devicePixelRatio || 1) * detail);
       if (!paused) {
-        yaw += dt * 0.11 + spin * dt; spin *= Math.pow(0.12, dt);
-        tilt += (aim - tilt) * Math.min(1, dt * 3);
+        clock += dt; born += dt;
+        yaw += dt * 0.1 + spin * dt; spin *= Math.pow(0.12, dt);
+        tilt += (aim - tilt) * Math.min(1, dt * 3); px += (mx - px) * Math.min(1, dt * 3);
+      } else born = 9;
+      var fly = root.classList.contains('fly'), run = fly ? flight.offsetHeight - h : 1;
+      var want = fly ? clamp((window.scrollY - (flight.offsetTop - 0)) / run, 0, 1) : 0;
+      flown += (want - flown) * (paused ? 1 : 1 - Math.exp(-dt * 9));
+      if (Math.abs(want - flown) < 0.0004) flown = want;
+      var p = flown;
+      place(p, w, h);
+
+      // Sunrise: the light and the globe come up together
+      var up = 1 - Math.pow(1 - clamp(born / 3, 0, 1), 3), low = 1 - up;
+      var small = w <= 820, q, R, top, line;
+      if (small) { q = Math.max(w / 1080, h / 1920); R = 842 * q; top = h - 1090 * q; line = h - 770 * q; }
+      else { q = Math.max(w / 2400, h / 1500); R = 1085 * q; top = h - 850 * q; line = h - 595 * q; }
+      top = Math.max(top, mid.offsetTop + mid.offsetHeight + h * 0.03); // never behind the title
+      line = Math.max(line, top + h * 0.12);
+      var go = ramp(p, 0, 0.62), look = ramp(p, 0.5, 0.98), lift = low * 0.62 + look * 1.15;
+      var dist = mix(CAM, 0.02, Math.pow(go, 0.8)), inside = 1 - ramp(dist, 0.9, 1.7);
+      var focal = mix(R * Math.sqrt(1 - 1 / CAM / CAM) * CAM, Math.max(w * 0.62, h * 0.6), ramp(p, 0.05, 0.6));
+      var Y = mix(top + R + low * h * 0.55, h * 0.5, ramp(p, 0, 0.42));
+      var foc = [2 * focal / w, 2 * focal / h], off = [px * 0.03, 1 - 2 * Y / h], pitch = look * 1.25;
+      var turn = yaw + px * 0.12 - low * 1.5 + go * 0.7;
+
+      gl.viewport(0, 0, cv.width, cv.height);
+      gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
+      var g = prog.sky;
+      gl.useProgram(g.p); attribs(g, quad, [['p', 2]], 2);
+      set(g, { lift: lift, night: ramp(p, 0.8, 0.97), sun: up * (0.62 + go * 0.38), aspect: w / h, at: [0.5 + px * 0.05, 0.6] });
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      g = prog.wire;
+      gl.useProgram(g.p); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib);
+      attribs(g, vb, [['c', 3], ['n', 3], ['k', 2]], 8);
+      var gone = 1 - ramp(p, 0.8, 0.95), cut = 1 / Math.max(dist, 1.0001);
+      set(g, { rot: [Math.cos(turn), Math.sin(turn), Math.cos(tilt), Math.sin(tilt)], pitch: [Math.cos(pitch), Math.sin(pitch)], off: off, foc: foc, dist: dist, rad: 0.028,
+        size: [cv.width, cv.height], band: [line / h + lift, (h - line) / h * (1 + go * 0.8)], glow: go * 0.9, time: clock, near: mix(0.3, 0.55, go), amt: 1, ring: 0 });
+      set(g, { side: -1, cut: cut, fade: gone * mix(0.27, 0.92, inside) });
+      gl.drawElements(gl.TRIANGLES, idx.length - RING, gl.UNSIGNED_SHORT, RING * 2);
+      if (dist > 1) {
+        set(g, { side: 1, cut: cut, fade: gone * 0.97 });
+        gl.drawElements(gl.TRIANGLES, idx.length - RING, gl.UNSIGNED_SHORT, RING * 2);
+        // The outer ring sits on the horizon and dissolves as the camera arrives
+        set(g, { side: 1, cut: -9, ring: cut, rad: 0.031, fade: 0.97 * ramp(dist, 1.25, 2.1), amt: 0 });
+        gl.drawElements(gl.TRIANGLES, RING, gl.UNSIGNED_SHORT, 0);
       }
-      var small = w <= 820, k, R, top, line;
-      if (small) { k = Math.max(w / 1080, h / 1920); R = 842 * k; top = h - 1090 * k; line = h - 770 * k; }
-      else { k = Math.max(w / 2400, h / 1500); R = 1085 * k; top = h - 850 * k; line = h - 595 * k; }
-      top = Math.max(top, mid.offsetTop + mid.offsetHeight + h * 0.035); // never behind the title
-      var scroll = clamp(window.scrollY / h, 0, 1);
-      if (!still) top -= scroll * h * 0.10;
-      var X = w / 2, sil = CAM / Math.sqrt(CAM * CAM - 1);
-      var r = R / sil, Y = top + R, half = R * 0.0235;
-      var turn = yaw + (still ? 0 : scroll * 0.9);
-      var cY = Math.cos(turn), sY = Math.sin(turn), cT = Math.cos(tilt), sT = Math.sin(tilt);
 
-      cx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
-      cx.clearRect(0, 0, w, h);
-      var g = cx.createLinearGradient(0, top, 0, h), at = function (y) { return clamp((y - top) / (h - top), 0, 1); };
-      var below = h - line;
-      g.addColorStop(0, '#0a121a'); g.addColorStop(at(line - below * 0.1), '#0a141c'); g.addColorStop(at(line), '#1a303a');
-      g.addColorStop(at(line + below * 0.1), '#425c5c'); g.addColorStop(at(line + below * 0.2), '#989c82');
-      g.addColorStop(at(line + below * 0.38), '#aca07a'); g.addColorStop(at(line + below * 0.55), '#8e6846');
-      g.addColorStop(at(line + below * 0.72), 'rgba(104,60,38,.7)'); g.addColorStop(at(line + below * 0.92), 'rgba(16,42,64,0)');
-      cx.fillStyle = cx.strokeStyle = g;
-
-      // Each line becomes a ribbon that is wider near the viewer, split into far and near runs.
-      var far = new Path2D(), near = new Path2D();
-      lines.forEach(function (ln) {
-        var run = [], side = null, was = null;
-        function flush() {
-          if (run.length > 1) {
-            var p = side ? near : far, L = [], Q = [], n = run.length, m;
-            for (m = 0; m < n; m++) {
-              var u = run[Math.max(0, m - 1)], v = run[Math.min(n - 1, m + 1)];
-              var dx = v[0] - u[0], dy = v[1] - u[1], d = Math.hypot(dx, dy) || 1, t = half * run[m][2];
-              L.push([run[m][0] - dy / d * t, run[m][1] + dx / d * t]); Q.push([run[m][0] + dy / d * t, run[m][1] - dx / d * t]);
-            }
-            p.moveTo(L[0][0], L[0][1]);
-            for (m = 1; m < n; m++) p.lineTo(L[m][0], L[m][1]);
-            for (m = n - 1; m >= 0; m--) p.lineTo(Q[m][0], Q[m][1]);
-            p.closePath();
-          }
-        }
-        var put = function (c) { var f = CAM / (CAM - c[2]); run.push([X + c[0] * r * f, Y - c[1] * r * f, clamp(f * f, 0.55, 1.5)]); };
-        ln.forEach(function (q) {
-          var x1 = q[0] * cY + q[2] * sY, z1 = q[2] * cY - q[0] * sY;
-          var c = [x1, q[1] * cT - z1 * sT, q[1] * sT + z1 * cT], front = c[2] > 1 / CAM;
-          if (was && front !== side) { // end this run exactly on the horizon, under the outer ring
-            var u = (1 / CAM - was[2]) / (c[2] - was[2]), e = was.map(function (v, n) { return v + (c[n] - v) * u; });
-            put(e); flush(); run = []; put(e);
-          }
-          side = front; was = c; put(c);
-        });
-        flush();
-      });
-      cx.save(); cx.beginPath(); cx.arc(X, Y, R + half * 0.6, 0, TAU); cx.clip();
-      cx.globalAlpha = 0.26; cx.fill(far);
-      cx.globalAlpha = 0.96; cx.fill(near);
-      cx.restore();
-      cx.lineWidth = half * 2.5; cx.beginPath(); cx.arc(X, Y, R - half * 0.6, 0, TAU); cx.stroke();
-      cx.globalAlpha = 1;
-
-      // Ease the wires back behind 2027 and the tagline so the words always read
-      var by = year.offsetTop + foot.offsetTop + year.offsetHeight * 0.72, bw = Math.max(170, year.offsetHeight * 2.1);
-      cx.save(); cx.globalCompositeOperation = 'destination-out'; cx.translate(X, by); cx.scale(1, 0.62);
-      var veil = cx.createRadialGradient(0, 0, bw * 0.35, 0, 0, bw);
-      veil.addColorStop(0, 'rgba(0,0,0,.74)'); veil.addColorStop(1, 'rgba(0,0,0,0)');
-      cx.fillStyle = veil; cx.fillRect(-bw, -bw, bw * 2, bw * 2); cx.restore();
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+      g = prog.spark;
+      gl.useProgram(g.p); attribs(g, sb, [['r', 4]], 4);
+      set(g, { foc: [1.5 * h / w * (small ? 1.6 : 1), 1.5], off: off, time: clock, go: go * 5 + p * 2, rise: look * 2.2, px: cv.height, amt: up * mix(0.6, 1, go) });
+      gl.drawArrays(gl.POINTS, 0, SPARKS);
     }
 
+    if (!still) {
+      // The title comes into focus as the sun rises
+      var focus = function (el, delay, from) { if (el) el.animate([{ opacity: 0, filter: 'blur(22px)', scale: from, translate: '0 26px' }, { opacity: 1, filter: 'blur(0px)', scale: 1, translate: '0 0' }], { duration: 1700, delay: delay, easing: 'cubic-bezier(.16,.8,.2,1)', fill: 'backwards' }); };
+      if (window.scrollY < 80) {
+        focus(one, 150, 1.22); focus(two, 420, 1.22); focus(year, 1000, 1.5);
+        [labels, tag, acts, hint].forEach(function (el, n) { if (el) el.animate([{ opacity: 0, translate: '0 18px' }, { opacity: 1, translate: '0 0' }], { duration: 900, delay: 1500 + n * 130, easing: 'ease-out', fill: 'backwards' }); });
+      } else born = 9;
+      window.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse' || paused) return;
+        mx = e.clientX / window.innerWidth * 2 - 1; aim = 0.27 + (e.clientY / window.innerHeight - 0.5) * 0.12;
+      }, { passive: true });
+    }
     loop(hero, draw);
     drag(hero, function (dx) { yaw += dx * 0.0024; if (!paused) spin = clamp(dx * 0.05, -1.6, 1.6); });
-    if (!still) hero.addEventListener('pointermove', function (e) {
-      if (e.pointerType === 'mouse' && !paused) aim = 0.27 + (e.clientY / window.innerHeight - 0.5) * 0.12;
-    });
   }
 
   /* ---------- Earth: where Kingdom Builders is at work ---------- */
