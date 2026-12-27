@@ -4,228 +4,76 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
-<title>Heartbeat — Your First Step | Citipointe Church</title>
-<meta name="description" content="Heartbeat is your first step at Citipointe — a free one-day course during Sunday service. Discover the heart of our church, what we believe, and your spiritual gifts.">
+<title>Heartbeat: Your First Step | Citipointe Church</title>
+<meta name="description" content="Heartbeat is your first step at Citipointe, a free one-day course during Sunday service. Discover the heart of our church, what we believe, and your spiritual gifts.">
 <link rel="canonical" href="https://citipointe.church/heartbeat">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Citipointe Church">
-<meta property="og:title" content="Heartbeat — Your First Step | Citipointe Church">
-<meta property="og:description" content="Heartbeat is your first step at Citipointe — a free one-day course during Sunday service. Discover the heart of our church, what we believe, and your spiritual gifts.">
+<meta property="og:title" content="Heartbeat: Your First Step | Citipointe Church">
+<meta property="og:description" content="Heartbeat is your first step at Citipointe, a free one-day course during Sunday service. Discover the heart of our church, what we believe, and your spiritual gifts.">
 <meta property="og:url" content="https://citipointe.church/heartbeat">
 <meta property="og:image" content="https://citipointe.church/assets/og-default.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/refresh/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/refresh/crimson-pro-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/auditorium-wide.webp" as="image">
+<link rel="stylesheet" href="/site.css?v=20261227a">
+<link rel="stylesheet" href="/pages.css?v=20261227a">
+<script src="/motion.js?v=20261227a"></script>
 <script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
-<helmet>
-  <style>
-    body { margin: 0; background: #FDFBF7; font-family: 'Proxima Nova', 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
-    * { box-sizing: border-box; }
-    a { color: #191713; }
-    a:hover { color: #4A443A; }
-    ::selection { background: #F3E7D8; }
-  </style>
-</helmet>
+<div class="cp">
 
-<div style="min-height:100vh; background:#FDFBF7; color:#191713;">
+  <dc-import name="site-nav" active="heartbeat" page-label="Heartbeat" cta-label="Save my spot" cta-href="#signup" style="position:sticky; top:0; z-index:40;" hint-size="100%,68px"></dc-import>
 
-  <!-- NAV -->
-  <dc-import name="site-nav" active="heartbeat" page-label="Heartbeat" cta-label="Save my spot" cta-href="#signup" style="position:sticky; top:0; z-index:40;" hint-size="100%,63px"></dc-import>
-
-  <!-- HERO -->
-  <div style="max-width:1240px; margin:0 auto; padding:clamp(48px,8vw,88px) clamp(20px,4vw,56px) clamp(40px,6vw,72px); text-align:center;">
-    <img src="assets/cp-icon-black.png" alt="" style="width:46px; height:auto; margin:0 auto 22px; display:block;">
-    <div style="font-family:'Minion Pro', Georgia, serif; font-style:italic; font-size:24px; color:#191713; margin-bottom:18px;">Your first step at Citipointe.</div>
-    <h1 style="font-weight:800; font-size:clamp(38px,6.5vw,66px); line-height:1.04; margin:0 auto 26px; letter-spacing:-1.5px; max-width:860px;">One Sunday. Fully connected.</h1>
-    <p style="font-size:18.5px; line-height:1.7; color:#6E6759; max-width:640px; margin:0 auto 36px;">Heartbeat is a one day course that happens during service on the first Sunday of every month at Nashville. At Franklin, register your interest and we’ll let you know the next date. Discover the heart of our church, what we believe, your spiritual gifts, and your place on a team and in a lifegroup.</p>
-
-    <div style="display:flex; flex-wrap:wrap; align-items:stretch; justify-content:center; gap:14px; max-width:720px; margin:0 auto 36px;">
-      <div style="background:#191713; color:#FDFBF7; border-radius:18px; flex:1 1 240px; padding:20px clamp(22px,4vw,34px); text-align:left;">
-        <div style="font-size:11.5px; letter-spacing:2px; font-weight:700; color:#B9B2A4; text-transform:uppercase; margin-bottom:6px;">Next Heartbeat</div>
-        <div style="font-weight:800; font-size:26px; letter-spacing:-0.5px;">{{ nextDateLabel }}</div>
-        <div style="font-size:14px; color:#B9B2A4; margin-top:4px;">During service, Nashville</div>
-      </div>
-      <div style="background:#F4EEE3; color:#191713; border-radius:18px; flex:1 1 240px; padding:20px clamp(22px,4vw,34px); text-align:left;">
-        <div style="font-size:11.5px; letter-spacing:2px; font-weight:700; color:#6E6759; text-transform:uppercase; margin-bottom:6px;">Can't make it? Following month</div>
-        <div style="font-weight:700; font-size:20px;">{{ followingDateLabel }}</div>
-      </div>
+  <section class="top dark" data-clear style="--at:50% 50%;--at-m:50% 50%;">
+    <div class="top-ph frame"><img src="/assets/auditorium-wide.webp" alt="A full auditorium during a Sunday service" fetchpriority="high"></div>
+    <div class="wrap top-c">
+      <p class="top-k serif" data-in>Your first step at Citipointe.</p>
+      <h1 class="long" data-words>One Sunday. Fully connected.</h1>
+      <div class="top-b"><p class="lede" data-in>Heartbeat is a one day course that happens during service on the first Sunday of every month at Nashville. At Franklin, register your interest and we’ll let you know the next date. Discover the heart of our church, what we believe, your spiritual gifts, and your place on a team and in a lifegroup.</p><div class="acts" data-in><a class="btn light" href="#signup">Save my spot</a><a class="btn line" href="#what">What is Heartbeat?</a></div></div>
     </div>
+  </section>
 
-    <div style="display:flex; flex-wrap:wrap; gap:14px; justify-content:center;">
-      <a href="#signup" style="display:inline-block; background:#191713; color:#FFFFFF; font-weight:700; font-size:16px; padding:17px 38px; border-radius:100px; text-decoration:none;">Save my spot</a>
-      <a href="#what" style="display:inline-block; background:#F4EEE3; color:#191713; font-weight:600; font-size:16px; padding:17px 34px; border-radius:100px; text-decoration:none;">What is Heartbeat?</a>
+  <section class="dark"><div class="wrap sec when">
+    <div><p class="kick serif" data-in>Next Heartbeat</p><div class="d" data-in>{{ nextDateLabel }}</div><p class="lede" data-in>During service, Nashville</p></div>
+    <div data-in><p class="kick serif">Can't make it? Following month</p><div class="d2">{{ followingDateLabel }}</div></div>
+  </div></section>
+
+  <section id="what"><div class="wrap sec split">
+    <div class="stay"><p class="kick serif" data-in>What you'll get</p><h2 class="big" data-words>You'll leave with four things</h2></div>
+    <div class="rules"><sc-for list="{{ outcomes }}" as="o" hint-placeholder-count="4"><div data-in><h3>{{ o.title }}</h3><p>{{ o.detail }}</p></div></sc-for></div>
+  </div></section>
+
+  <section class="dark"><div class="wrap sec split">
+    <div class="stay"><p class="kick serif" data-in>How it works</p><h2 class="big" data-words>Just show up. We'll take it from there.</h2><p class="lede" data-in>No prep. No cost. Nothing to bring. Heartbeat happens during the service you're already attending, so it fits into a Sunday you've already planned.</p><a class="btn light" href="#signup" data-in>Save my spot</a></div>
+    <div class="rules n"><sc-for list="{{ steps }}" as="s" hint-placeholder-count="3"><div data-in><span class="serif">{{ s.num }}</span><div><h3>{{ s.title }}</h3><p>{{ s.detail }}</p></div></div></sc-for></div>
+  </div></section>
+
+  <section id="signup" class="vis"><div class="wrap sec vis-g">
+    <div class="vis-l"><p class="kick serif" data-in>Sign up</p><h2 class="big" data-words>Save your spot</h2><p class="lede" data-in>Takes thirty seconds. We'll text you the details before the day.</p><div class="frame" data-in><img src="/assets/baptism.webp" alt="A baptism at Citipointe Church" loading="lazy" style="object-position:50% 34%;"></div></div>
+    <div>
+      <sc-if value="{{ notSubmitted }}" hint-placeholder-val="{{ true }}"><div class="form">
+          <div class="two"><label class="fld"><span>First name</span><input type="text" autocomplete="given-name" value="{{ form.first }}" onChange="{{ setFirst }}"></label><label class="fld"><span>Last name</span><input type="text" autocomplete="family-name" value="{{ form.last }}" onChange="{{ setLast }}"></label></div>
+          <label class="fld"><span>Mobile</span><input type="tel" autocomplete="tel" placeholder="(615) 555-0100" value="{{ form.mobile }}" onChange="{{ setMobile }}"></label>
+          <label class="fld"><span>Email</span><input type="email" autocomplete="email" placeholder="you@email.com" value="{{ form.email }}" onChange="{{ setEmail }}"></label>
+          <div role="group" aria-label="Campus"><div class="fld-t">Campus</div><div class="pick"><sc-for list="{{ campusOptions }}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{ o.onClick }}" aria-pressed="{{ o.on }}">{{ o.label }}</button></sc-for></div></div>
+          <sc-if value="{{ isNashville }}" hint-placeholder-val="{{ true }}"><div role="group" aria-label="Which date?"><div class="fld-t">Which date?</div><div class="pick"><sc-for list="{{ dateOptions }}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{ o.onClick }}" aria-pressed="{{ o.on }}">{{ o.label }}</button></sc-for></div></div></sc-if><sc-if value="{{ isFranklin }}" hint-placeholder-val="{{ false }}"><p class="note pop">Heartbeat at Franklin runs by interest. Register below and we’ll let you know when the next one is on.</p></sc-if>
+          <label class="fld"><span>How long have you been attending Citipointe?</span><input type="text" placeholder="e.g. first time, a few weeks, a year" value="{{ form.howLong }}" onChange="{{ setHowLong }}"></label>
+          <div role="alert"><sc-if value="{{ formError }}" hint-placeholder-val="{{ false }}"><div class="err pop">{{ formError }}</div></sc-if></div>
+          <button type="button" class="btn send" onClick="{{ submit }}">{{ submitLabel }}</button>
+        </div></sc-if>
+      <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}"><div class="done pop" role="status"><h3 class="big">You&#39;re in.</h3><sc-if value="{{ isNashville }}" hint-placeholder-val="{{ true }}"><p class="lede">We&#39;ll text you the details before the day.</p><p class="lede">See you on <strong>{{ chosenDateLabel }}</strong>.</p></sc-if><sc-if value="{{ isFranklin }}" hint-placeholder-val="{{ false }}"><p class="lede">We&#39;ll be in touch when the next Franklin Heartbeat is set.</p></sc-if><div class="acts"><a class="btn" href="/join-a-team">While you wait: meet the serving teams</a><a class="btn line" href="/lifegroups">Browse Lifegroups</a><button type="button" class="btn line" onClick="{{ reset }}">Sign up someone else</button></div></div></sc-if>
     </div>
-  </div>
+  </div></section>
 
-  <!-- WHAT YOU'LL GET -->
-  <div id="what" style="background:#FFFFFF; border-top:1px solid #ECE5D8; border-bottom:1px solid #ECE5D8;">
-    <div style="max-width:1240px; margin:0 auto; padding:clamp(56px,8vw,104px) clamp(20px,4vw,56px);">
-      <div style="text-align:center; margin-bottom:52px;">
-        <div style="font-size:12.5px; letter-spacing:2.5px; font-weight:700; color:#191713; margin-bottom:20px; text-transform:uppercase;">What you'll get</div>
-        <h2 style="font-weight:800; font-size:clamp(30px,4.5vw,40px); margin:0; letter-spacing:-1px;">You'll leave with four things</h2>
-      </div>
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:22px;">
-        <sc-for list="{{ outcomes }}" as="o" hint-placeholder-count="4">
-          <div style="background:#FDFBF7; border:1px solid #ECE5D8; border-radius:22px; padding:clamp(22px,4.5vw,30px);">
-            <div style="font-family:'Minion Pro', Georgia, serif; font-style:italic; font-size:26px; color:#191713; margin-bottom:16px;">{{ o.num }}</div>
-            <div style="font-weight:700; font-size:18px; margin-bottom:8px;">{{ o.title }}</div>
-            <div style="font-size:15px; line-height:1.7; color:#6E6759;">{{ o.detail }}</div>
-          </div>
-        </sc-for>
-      </div>
-    </div>
-  </div>
+  <section class="on-to"><div class="wrap"><p data-in><span class="serif">Already done Heartbeat?</span> Your next step is a team and a table.</p><a class="go" href="/join-a-team" data-in><span>Join a Team</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 19L19 5M7 5h12v12"></path></svg></a><a class="go" href="/lifegroups" data-in><span>Find a Lifegroup</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 19L19 5M7 5h12v12"></path></svg></a></div></section>
 
-  <!-- HOW IT WORKS -->
-  <div style="background:#191713; color:#FDFBF7;">
-    <div style="max-width:1240px; margin:0 auto; padding:clamp(56px,8vw,104px) clamp(20px,4vw,56px); display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:clamp(32px,5vw,72px); align-items:center;">
-      <div>
-        <div style="font-size:12.5px; letter-spacing:2.5px; font-weight:700; color:#B9B2A4; margin-bottom:20px; text-transform:uppercase;">How it works</div>
-        <h2 style="font-weight:800; font-size:clamp(30px,4.5vw,42px); line-height:1.12; margin:0 0 22px; letter-spacing:-1px;">Just show up. We'll take it from there.</h2>
-        <p style="font-size:17px; line-height:1.8; color:#B9B2A4; margin:0 0 30px;">No prep. No cost. Nothing to bring. Heartbeat happens during the service you're already attending, so it fits into a Sunday you've already planned.</p>
-        <a href="#signup" style="display:inline-block; background:#FDFBF7; color:#191713; font-weight:700; font-size:15.5px; padding:15px 32px; border-radius:100px; text-decoration:none;">Save my spot</a>
-      </div>
-      <div style="display:flex; flex-direction:column; gap:0;">
-        <sc-for list="{{ steps }}" as="s" hint-placeholder-count="3">
-          <div style="display:flex; gap:22px; padding:26px 0; border-bottom:1px solid #3A362E; align-items:flex-start;">
-            <div style="flex:none; font-family:'Minion Pro', Georgia, serif; font-style:italic; font-size:24px; color:#B9B2A4; width:36px; padding-top:1px;">{{ s.num }}</div>
-            <div>
-              <div style="font-weight:700; font-size:17.5px; margin-bottom:6px;">{{ s.title }}</div>
-              <div style="font-size:15.5px; line-height:1.7; color:#B9B2A4;">{{ s.detail }}</div>
-            </div>
-          </div>
-        </sc-for>
-      </div>
-    </div>
-  </div>
-
-  <!-- SIGNUP -->
-  <div id="signup" style="max-width:1100px; margin:0 auto; padding:clamp(56px,8vw,110px) clamp(20px,4vw,56px);">
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:clamp(28px,5vw,72px); align-items:start;">
-      <div>
-        <div style="font-size:12.5px; letter-spacing:2.5px; font-weight:700; color:#191713; margin-bottom:20px; text-transform:uppercase;">Sign up</div>
-        <h2 style="font-weight:800; font-size:clamp(30px,4.5vw,40px); line-height:1.12; margin:0 0 18px; letter-spacing:-1px;">Save your spot</h2>
-        <p style="font-size:16px; line-height:1.75; color:#6E6759; margin:0 0 24px;">Takes thirty seconds. We'll text you the details before the day.</p>
-        <img src="assets/baptism.webp" alt="A baptism at Citipointe Church" style="width:100%; aspect-ratio:1.3; border-radius:22px; object-fit:cover; display:block;">
-      </div>
-
-      <div style="background:#FFFFFF; border:1px solid #ECE5D8; border-radius:22px; padding:clamp(28px,4vw,40px);">
-
-        <sc-if value="{{ notSubmitted }}" hint-placeholder-val="{{ true }}">
-          <div style="display:flex; flex-direction:column; gap:18px;">
-            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:14px;">
-              <div>
-                <label style="display:block; font-size:13px; font-weight:600; color:#4A443A; margin-bottom:7px;">First name</label>
-                <input type="text" value="{{ form.first }}" onChange="{{ setFirst }}" style="width:100%; padding:13px 16px; border-radius:12px; border:1px solid #ECE5D8; font-size:16px; font-family:inherit; color:#191713; background:#FDFBF7;">
-              </div>
-              <div>
-                <label style="display:block; font-size:13px; font-weight:600; color:#4A443A; margin-bottom:7px;">Last name</label>
-                <input type="text" value="{{ form.last }}" onChange="{{ setLast }}" style="width:100%; padding:13px 16px; border-radius:12px; border:1px solid #ECE5D8; font-size:16px; font-family:inherit; color:#191713; background:#FDFBF7;">
-              </div>
-            </div>
-            <div>
-              <label style="display:block; font-size:13px; font-weight:600; color:#4A443A; margin-bottom:7px;">Mobile</label>
-              <input type="tel" placeholder="(615) 555-0100" value="{{ form.mobile }}" onChange="{{ setMobile }}" style="width:100%; padding:13px 16px; border-radius:12px; border:1px solid #ECE5D8; font-size:16px; font-family:inherit; color:#191713; background:#FDFBF7;">
-            </div>
-            <div>
-              <label style="display:block; font-size:13px; font-weight:600; color:#4A443A; margin-bottom:7px;">Email</label>
-              <input type="email" placeholder="you@email.com" value="{{ form.email }}" onChange="{{ setEmail }}" style="width:100%; padding:13px 16px; border-radius:12px; border:1px solid #ECE5D8; font-size:16px; font-family:inherit; color:#191713; background:#FDFBF7;">
-            </div>
-            <div>
-              <label style="display:block; font-size:13px; font-weight:600; color:#4A443A; margin-bottom:8px;">Campus</label>
-              <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                <sc-for list="{{ campusOptions }}" as="c" hint-placeholder-count="2">
-                  <div onClick="{{ c.onClick }}" style="{{ c.style }}">{{ c.label }}</div>
-                </sc-for>
-              </div>
-            </div>
-            <div>
-              <sc-if value="{{ isNashville }}" hint-placeholder-val="{{ true }}">
-                <label style="display:block; font-size:13px; font-weight:600; color:#4A443A; margin-bottom:8px;">Which date?</label>
-                <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                  <sc-for list="{{ dateOptions }}" as="d" hint-placeholder-count="2">
-                    <div onClick="{{ d.onClick }}" style="{{ d.style }}">{{ d.label }}</div>
-                  </sc-for>
-                </div>
-              </sc-if>
-              <sc-if value="{{ isFranklin }}" hint-placeholder-val="{{ false }}">
-                <div style="background:#F4EEE3; border-radius:14px; padding:14px 18px; font-size:14.5px; line-height:1.6; color:#4A443A;">Heartbeat at Franklin runs by interest. Register below and we’ll let you know when the next one is on.</div>
-              </sc-if>
-            </div>
-            <div>
-              <label style="display:block; font-size:13px; font-weight:600; color:#4A443A; margin-bottom:7px;">How long have you been attending Citipointe?</label>
-              <input type="text" placeholder="e.g. first time, a few weeks, a year" value="{{ form.howLong }}" onChange="{{ setHowLong }}" style="width:100%; padding:13px 16px; border-radius:12px; border:1px solid #ECE5D8; font-size:16px; font-family:inherit; background:#FDFBF7; outline:none;">
-            </div>
-            <sc-if value="{{ formError }}" hint-placeholder-val="{{ false }}">
-              <div style="font-size:13.5px; color:#A4462D; text-align:center;">{{ formError }}</div>
-            </sc-if>
-            <a href="#signup" onClick="{{ submit }}" style="text-align:center; margin-top:6px; background:#191713; color:#FFFFFF; font-weight:700; font-size:16px; padding:16px; border-radius:100px; text-decoration:none;">{{ submitLabel }}</a>
-
-          </div>
-        </sc-if>
-
-        <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
-          <div style="text-align:center; padding:24px 8px;">
-            <div style="width:56px; height:56px; border-radius:50%; background:#EAF0E4; color:#54713F; display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:700; margin:0 auto 20px;">&#10003;</div>
-            <h3 style="font-weight:800; font-size:26px; margin:0 0 12px; letter-spacing:-0.5px;">You're in.</h3>
-            <sc-if value="{{ isNashville }}" hint-placeholder-val="{{ true }}">
-              <p style="font-size:16px; color:#6E6759; line-height:1.7; margin:0 0 8px;">We'll text you the details before the day.</p>
-              <p style="font-size:15px; color:#6E6759; margin:0 0 24px;">See you on <strong style="color:#191713;">{{ chosenDateLabel }}</strong>.</p>
-            </sc-if>
-            <sc-if value="{{ isFranklin }}" hint-placeholder-val="{{ false }}">
-              <p style="font-size:16px; color:#6E6759; line-height:1.7; margin:0 0 24px;">We'll be in touch when the next Franklin Heartbeat is set.</p>
-            </sc-if>
-            <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:26px;">
-              <a href="/join-a-team" style="font-size:14.5px; font-weight:700; color:#191713; text-decoration:none;">While you wait: meet the serving teams &rarr;</a>
-              <a href="/lifegroups" style="font-size:14.5px; font-weight:700; color:#191713; text-decoration:none;">Browse Lifegroups &rarr;</a>
-            </div>
-            <a href="#signup" onClick="{{ reset }}" style="font-size:14px; font-weight:600; color:#6E6759; text-decoration:none;">Sign up someone else</a>
-          </div>
-        </sc-if>
-
-      </div>
-    </div>
-  </div>
-
-  <!-- NEXT STEPS CROSS-PROMO -->
-  <div style="border-top:1px solid #ECE5D8; background:#F4EEE3;">
-    <div style="max-width:1240px; margin:0 auto; padding:28px clamp(20px,4vw,56px); display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:14px 28px; text-align:center;">
-      <span style="font-size:15.5px; color:#4A443A;"><span style="font-family:'Minion Pro', Georgia, serif; font-style:italic;">Already done Heartbeat?</span> Your next step is a team and a table.</span>
-      <a href="/join-a-team" style="font-size:14.5px; font-weight:700; color:#191713; text-decoration:none; white-space:nowrap;">Join a Team &rarr;</a>
-      <a href="/lifegroups" style="font-size:14.5px; font-weight:700; color:#191713; text-decoration:none; white-space:nowrap;">Find a Lifegroup &rarr;</a>
-    </div>
-  </div>
-
-  <!-- FOOTER -->
-  <div style="border-top:1px solid #ECE5D8;">
-    <div style="max-width:1240px; margin:0 auto; padding:44px clamp(20px,4vw,56px); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;">
-      <div style="display:flex; align-items:center; gap:12px;">
-        <img src="assets/cp-logo-horizontal-black.png" alt="Citipointe Church" style="height:28px; width:auto; display:block;">
-        <span style="width:1px; height:20px; background:#ECE5D8;"></span>
-        <span style="font-family:'Minion Pro', Georgia, serif; font-style:italic; font-size:14px; color:#6E6759;">Heartbeat</span>
-      </div>
-      <div style="display:flex; gap:12px 32px; font-size:14px; color:#6E6759; flex-wrap:wrap;">
-        <a href="/join-a-team" style="color:#6E6759; text-decoration:none;">Join a Team</a>
-        <a href="/lifegroups" style="color:#6E6759; text-decoration:none;">Lifegroups</a>
-        <a href="/communities" style="color:#6E6759; text-decoration:none;">Communities</a>
-        <a href="/equip" style="color:#6E6759; text-decoration:none;">Equip</a>
-        <a href="/academy" style="color:#6E6759; text-decoration:none;">The Academy</a>
-        <a href="/kingdom-builders" style="color:#6E6759; text-decoration:none;">Kingdom Builders</a>
-        <a href="https://citipointe.ccbchurch.com/goto/forms/10/responses/new" target="_blank" rel="noopener" style="color:#6E6759; text-decoration:none;">Need prayer?</a>
-        <a href="/leader-portal" style="color:#6E6759; text-decoration:none;">Leader Portal</a>
-        <a href="/staff" style="color:#6E6759; text-decoration:none;">Staff hub</a>
-      </div>
-      <div style="display:flex; flex-direction:column; gap:12px;">
-            <div style="display:flex; align-items:center; gap:14px;"><span style="font-size:11px; letter-spacing:1.5px; text-transform:uppercase; font-weight:700; color:#B0A897; min-width:64px;">Nashville</span><span style="display:flex; align-items:center; gap:16px;"><a href="https://www.instagram.com/citipointenashville/" target="_blank" rel="noopener" aria-label="Instagram" style="color:#6E6759; display:inline-flex; padding:12px; margin:-12px;" style-hover="color:#191713;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg></a> <a href="https://www.facebook.com/CitipointeNashville/" target="_blank" rel="noopener" aria-label="Facebook" style="color:#6E6759; display:inline-flex; padding:12px; margin:-12px;" style-hover="color:#191713;"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"></path></svg></a></span></div>
-            <div style="display:flex; align-items:center; gap:14px;"><span style="font-size:11px; letter-spacing:1.5px; text-transform:uppercase; font-weight:700; color:#B0A897; min-width:64px;">Franklin</span><span style="display:flex; align-items:center; gap:16px;"><a href="https://www.instagram.com/citipointefranklin/" target="_blank" rel="noopener" aria-label="Instagram" style="color:#6E6759; display:inline-flex; padding:12px; margin:-12px;" style-hover="color:#191713;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg></a> <a href="https://www.facebook.com/p/Citipointe-Franklin-61555597406922/" target="_blank" rel="noopener" aria-label="Facebook" style="color:#6E6759; display:inline-flex; padding:12px; margin:-12px;" style-hover="color:#191713;"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"></path></svg></a></span></div>
-          </div>
-      <div style="font-size:13px; color:#B0A897; flex:1 1 100%;">&copy; 2026 Citipointe Church &middot; To unmistakably influence our world for good and for God &middot; Part of the global Citipointe family &middot; <a href="https://citipointechurch.com" target="_blank" rel="noopener" style="color:#191713; text-decoration:none; font-weight:600;">www.citipointechurch.com</a></div>
-    </div>
-  </div>
-
+  <dc-import name="site-footer" hint-size="100%,800px"></dc-import>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1440}}">
@@ -257,7 +105,7 @@ class Component extends DCLogic {
     fd.append('q13_howLong', form.howLong.trim());
     fetch('https://submit.jotform.com/submit/261983504237158', { method: 'POST', mode: 'no-cors', body: fd })
       .then(() => this.setState({ submitted: true, sending: false }))
-      .catch(() => this.setState({ sending: false, error: 'Something went wrong — please try again, or email nashville@citipointechurch.com.' }));
+      .catch(() => this.setState({ sending: false, error: 'Something went wrong. Please try again, or email nashville@citipointechurch.com.' }));
   }
 
   outcomes = [
@@ -299,7 +147,6 @@ class Component extends DCLogic {
     return d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
   }
 
-  chipStyle = (active) => `padding:12px 20px; border-radius:100px; font-size:14.5px; font-weight:600; cursor:pointer; user-select:none; border:1px solid ${active ? '#191713' : '#ECE5D8'}; background:${active ? '#191713' : '#FDFBF7'}; color:${active ? '#FFFFFF' : '#4A443A'};`;
 
   setField = (key) => (e) => this.setState(s => ({ form: { ...s.form, [key]: e.target.value } }));
 
@@ -320,17 +167,17 @@ class Component extends DCLogic {
       setHowLong: this.setField('howLong'),
       campusOptions: ['Nashville', 'Franklin'].map(label => ({
         label,
-        style: this.chipStyle(form.campus === label),
+        on: form.campus === label,
         onClick: () => this.setState(s => ({ form: { ...s.form, campus: label } })),
       })),
       dateOptions: dates.map((d, i) => ({
         label: d.toLocaleDateString('en-US', { month: 'long' }) + ' ' + d.getDate(),
-        style: this.chipStyle(form.date === i),
+        on: form.date === i,
         onClick: () => this.setState(s => ({ form: { ...s.form, date: i } })),
       })),
       isNashville: form.campus === 'Nashville',
       isFranklin: form.campus === 'Franklin',
-      submitLabel: form.campus === 'Franklin' ? 'Register my interest' : 'Save my spot',
+      submitLabel: sending ? 'Sending…' : form.campus === 'Franklin' ? 'Register my interest' : 'Save my spot',
       chosenDateLabel: this.fmt(dates[form.date] || dates[0]),
       submit: (e) => { if (e && e.preventDefault) e.preventDefault(); this.submitToJotform(); },
       formError: error || false,

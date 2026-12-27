@@ -59,12 +59,12 @@
   }, { rootMargin: '0px 0px -9% 0px', threshold: 0.01 });
   function show(el, past) {
     if (past) el.style.transition = 'none';
-    el.classList.add('seen');
+    el.__seen = true; el.setAttribute('data-seen', '');
     // Hand the element back to its own hover styles once it has arrived
     if (el.hasAttribute('data-in')) setTimeout(function () { el.removeAttribute('data-in'); el.style.transition = ''; }, past ? 50 : 1700);
   }
   // Loops only run while they are on screen
-  var amb = !still && new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('on', e.isIntersecting); }); });
+  var amb = !still && new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.__on = e.isIntersecting; e.target.toggleAttribute('data-on', e.isIntersecting); }); });
 
   function words(el) {
     var n = 0;
@@ -118,12 +118,11 @@
   /* ---- Opening: one Name stays on screen while the words around it change ---- */
   // State lives on the section and on <html>, because the page may rebuild what is inside.
   function name(el) {
-    var beat = 0;
     onScroll(function () {
       if (!el.isConnected) return false;
       var r = el.getBoundingClientRect(), p = -r.top / Math.max(1, r.height - innerHeight);
       var b = p < 0.2 ? 0 : p < 0.6 ? 1 : 2;
-      if (b !== beat) { beat = b; el.setAttribute('data-beat', b); }
+      if (el.getAttribute('data-beat') !== String(b)) el.setAttribute('data-beat', b);
     });
     requestAnimationFrame(function () { requestAnimationFrame(function () { html.classList.add('nm-go'); }); });
   }
@@ -138,6 +137,10 @@
   if (!still) {
     var due = false;
     new MutationObserver(function () { if (!due) { due = true; Promise.resolve().then(function () { due = false; wire(); }); } }).observe(html, { childList: true, subtree: true });
+    // A page update can strip what was set here. Put it back before anything is painted.
+    new MutationObserver(function (ms) {
+      ms.forEach(function (m) { var a = m.attributeName, el = m.target; if ((a === 'data-seen' ? el.__seen : el.__on) && !el.hasAttribute(a)) el.setAttribute(a, ''); });
+    }).observe(html, { subtree: true, attributes: true, attributeFilter: ['data-seen', 'data-on'] });
     wire();
   }
 
@@ -148,11 +151,34 @@
     Array.prototype.some.call(document.querySelectorAll('.dark'), function (d) {
       var r = d.getBoundingClientRect();
       if (r.top > 34 || r.bottom < 34) return false;
-      t = d.hasAttribute('data-clear') && r.bottom > 90 ? 'clear' : 'night'; return true;
+      t = d.hasAttribute('data-clear') && (d.hasAttribute('data-name') && !still ? r.bottom > innerHeight - 60 : r.top > -50) ? 'clear' : 'night'; return true;
     });
     if (t !== tone) { tone = t; html.setAttribute('data-bar', t); }
   }
   onScroll(bar);
+
+  // When a form is sent the page gets shorter. Keep the thank-you message on screen.
+  new MutationObserver(function () {
+    var d = document.querySelector('.done, .sent'); if (!d || d.__shown) return; d.__shown = true;
+    requestAnimationFrame(function () {
+      var r = d.getBoundingClientRect();
+      if (r.top < 90 || r.top > innerHeight * 0.7) scrollTo({ top: scrollY + r.top - 130, behavior: 'instant' });
+    });
+  }).observe(html, { childList: true, subtree: true });
+  addEventListener('keydown', function (e) { var x = e.key === 'Escape' && document.querySelector('.ask .x'); if (x) x.click(); });
+
+  // Section links that show where you are on the page
+  var here = null;
+  onScroll(function () {
+    var nav = document.querySelector('[data-spy]'); if (!nav) return;
+    var links = nav.querySelectorAll('a[href^="#"]'), hit = null;
+    Array.prototype.forEach.call(links, function (a) { var s = document.getElementById(a.hash.slice(1)); if (s && s.getBoundingClientRect().top < innerHeight * 0.45) hit = a; });
+    if (hit === here && (!hit || hit.hasAttribute('aria-current'))) return;
+    here = hit;
+    Array.prototype.forEach.call(links, function (a) { if (a === hit) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    var row = nav.firstElementChild;
+    if (hit) row.scrollTo({ left: hit.offsetLeft - row.clientWidth / 2 + hit.offsetWidth / 2, behavior: still ? 'auto' : 'smooth' });
+  });
   new MutationObserver(bar).observe(html, { childList: true, subtree: true });
 
   // The page renders after load, so the browser misses links like /#visit. Go there once the section exists.
