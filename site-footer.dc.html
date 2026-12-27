@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- One footer for every public page. Styled in site.css. -->
+<footer class="ft dark">
+  <div class="rings"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <p class="ft-say big" data-read>To unmistakably influence our world for good and for God</p>
+    <div class="ft-cols">
+      <div><strong>Nashville</strong>Sundays 10am<br>7533 Lords Chapel Drive, Nashville, TN<div class="soc"><a class="ic" href="https://www.instagram.com/citipointenashville/" target="_blank" rel="noopener" aria-label="Instagram, Nashville"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg></a><a class="ic" href="https://www.facebook.com/CitipointeNashville/" target="_blank" rel="noopener" aria-label="Facebook, Nashville"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"></path></svg></a><a class="ic" href="https://www.youtube.com/channel/UCHlB-nLPdshLHHt_PH7PJ9w" target="_blank" rel="noopener" aria-label="YouTube"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"></path></svg></a></div></div>
+      <div><strong>Franklin</strong>Sundays 11am<br>Expression City Theatre, 1724a General George Patton Dr, Brentwood, TN<div class="soc"><a class="ic" href="https://www.instagram.com/citipointefranklin/" target="_blank" rel="noopener" aria-label="Instagram, Franklin"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg></a><a class="ic" href="https://www.facebook.com/p/Citipointe-Franklin-61555597406922/" target="_blank" rel="noopener" aria-label="Facebook, Franklin"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"></path></svg></a></div></div>
+      <div><div class="t">Next steps</div><a href="/#visit">Plan your visit</a><a href="/following-jesus">Following Jesus</a><a href="/heartbeat">Heartbeat</a><a href="/lifegroups">Lifegroups</a><a href="/join-a-team">Join a Team</a><a href="/communities">Communities</a></div>
+      <div><div class="t">Resources</div><a href="/equip">Equip</a><a href="/academy">The Academy</a><a href="/#sermons">Sunday sermons</a><a href="https://pushpay.com/g/citipointechurch" target="_blank" rel="noopener">Give online</a><a href="/kingdom-builders">Kingdom Builders</a><a href="/leader-portal">Leader Portal</a><a href="/staff">Staff hub</a></div>
+      <div><div class="t">Contact</div><a href="mailto:nashville@citipointechurch.com">nashville@citipointechurch.com</a><a href="tel:+16152355675">(615) 235-5675</a><a href="https://citipointe.ccbchurch.com/goto/forms/10/responses/new" target="_blank" rel="noopener">Need prayer?</a></div>
+    </div>
+    <div class="ft-end"><img src="/assets/cp-logo-horizontal-white.png" alt="Citipointe Church"><span>© {{ year }} Citipointe Church</span><span>Part of the global Citipointe family · <a href="https://citipointechurch.com" target="_blank" rel="noopener">www.citipointechurch.com</a></span><sc-if value="{{ moves }}" hint-placeholder-val="{{ false }}"><button onClick="{{ toggleMotion }}">{{ motionLabel }}</button></sc-if></div>
+  </div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:800}}">
+class Component extends DCLogic {
+  state = { paused: document.documentElement.classList.contains('paused') };
+  renderVals() {
+    const m = window.__motion;
+    return {
+      year: new Date().getFullYear(),
+      moves: !!m && !m.still,
+      motionLabel: this.state.paused ? 'Play background motion' : 'Pause background motion',
+      toggleMotion: () => this.setState({ paused: m.toggle() }),
+    };
+  }
+}
+</script>
+</body>
+</html>
