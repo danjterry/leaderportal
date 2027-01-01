@@ -16,8 +16,12 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script src="./support.js"></script>
-<script src="./image-slot.js"></script>
+<script>
+  // /communities/ also serves this page, but the shared menu loads relative to the address. Drop the trailing slash first.
+  if (/.\/$/.test(location.pathname)) history.replaceState(null, '', location.pathname.replace(/\/+$/, '') + location.search + location.hash);
+</script>
+<script src="/support.js"></script>
+<script src="/image-slot.js"></script>
 </head>
 <body>
 <x-dc>
@@ -40,7 +44,7 @@
 
   <!-- HERO -->
   <div style="max-width:1240px; margin:0 auto; padding:clamp(48px,8vw,88px) clamp(20px,4vw,56px) clamp(36px,5vw,56px); text-align:center;">
-    <img src="assets/cp-icon-black.png" alt="" style="width:46px; height:auto; margin:0 auto 22px; display:block;">
+    <img src="/assets/cp-icon-black.png" alt="" style="width:46px; height:auto; margin:0 auto 22px; display:block;">
     <div style="font-family:'Minion Pro', Georgia, serif; font-style:italic; font-size:24px; color:#191713; margin-bottom:18px;">Every age. Every season.</div>
     <h1 style="font-weight:800; font-size:clamp(38px,6.5vw,66px); line-height:1.04; margin:0 auto 26px; letter-spacing:-1.5px; max-width:820px;">Communities</h1>
     <p style="font-size:18.5px; line-height:1.7; color:#6E6759; max-width:620px; margin:0 auto;">Wherever you are in life, there's a place for you at Citipointe.</p>
@@ -63,7 +67,7 @@
   <div id="kids" style="scroll-margin-top:130px;">
     <div style="max-width:1240px; margin:0 auto; padding:clamp(48px,7vw,88px) clamp(20px,4vw,56px); display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:clamp(28px,5vw,64px); align-items:center;">
       <div style="width:100%; aspect-ratio:1.2;">
-        <img src="assets/community-kids.webp" alt="Citipointe Kids" style="width:100%; height:100%; object-fit:cover; border-radius:22px; display:block;">
+        <img src="/assets/community-kids.webp" alt="Citipointe Kids" style="width:100%; height:100%; object-fit:cover; border-radius:22px; display:block;">
       </div>
       <div>
         <div style="font-size:12.5px; letter-spacing:2.5px; font-weight:700; text-transform:uppercase; margin-bottom:18px;">One – Elementary</div>
@@ -79,7 +83,7 @@
   <div id="mdo" style="scroll-margin-top:130px; background:#FFFFFF; border-top:1px solid #ECE5D8; border-bottom:1px solid #ECE5D8;">
     <div data-flip style="max-width:1240px; margin:0 auto; padding:clamp(48px,7vw,88px) clamp(20px,4vw,56px); display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:clamp(28px,5vw,64px); align-items:center;">
       <div style="width:100%; aspect-ratio:1.2;">
-        <img src="assets/community-mdo.webp" alt="Mothers Day Out" style="width:100%; height:100%; object-fit:cover; border-radius:22px; display:block;">
+        <img src="/assets/community-mdo.webp" alt="Mothers Day Out" style="width:100%; height:100%; object-fit:cover; border-radius:22px; display:block;">
       </div>
       <div>
         <div style="font-size:12.5px; letter-spacing:2.5px; font-weight:700; text-transform:uppercase; margin-bottom:18px;">Weekday care &amp; education</div>
@@ -95,7 +99,7 @@
   <div id="moms-tots" style="scroll-margin-top:130px;">
     <div style="max-width:1240px; margin:0 auto; padding:clamp(48px,7vw,88px) clamp(20px,4vw,56px); display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:clamp(28px,5vw,64px); align-items:center;">
       <div style="width:100%; aspect-ratio:1.2;">
-        <img src="assets/community-momstots.webp" alt="Moms and Tots" style="width:100%; height:100%; object-fit:cover; border-radius:22px; display:block;">
+        <img src="/assets/community-momstots.webp" alt="Moms and Tots" style="width:100%; height:100%; object-fit:cover; border-radius:22px; display:block;">
       </div>
       <div>
         <div style="font-size:12.5px; letter-spacing:2.5px; font-weight:700; text-transform:uppercase; margin-bottom:18px;">Newborn – kindergarten</div>
@@ -110,7 +114,7 @@
   <div id="youth" style="scroll-margin-top:130px; background:#FFFFFF; border-top:1px solid #ECE5D8; border-bottom:1px solid #ECE5D8;">
     <div data-flip style="max-width:1240px; margin:0 auto; padding:clamp(48px,7vw,88px) clamp(20px,4vw,56px); display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:clamp(28px,5vw,64px); align-items:center;">
       <div style="width:100%; aspect-ratio:1.2;">
-        <img src="assets/community-youth.webp" alt="Youth Society" style="width:100%; height:100%; object-fit:cover; border-radius:22px; display:block;">
+        <img src="/assets/community-youth.webp" alt="Youth Society" style="width:100%; height:100%; object-fit:cover; border-radius:22px; display:block;">
       </div>
       <div>
         <div style="font-size:12.5px; letter-spacing:2.5px; font-weight:700; text-transform:uppercase; margin-bottom:18px;">Grades 6 – 12</div>
@@ -130,7 +134,7 @@
   <div id="young-adults" style="scroll-margin-top:130px;">
     <div style="max-width:1240px; margin:0 auto; padding:clamp(48px,7vw,88px) clamp(20px,4vw,56px); display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:clamp(28px,5vw,64px); align-items:center;">
       <div style="width:100%; aspect-ratio:1.2;">
-        <img src="assets/community-ya.webp" alt="YA Society" style="width:100%; height:100%; object-fit:cover; border-radius:22px; display:block;">
+        <img src="/assets/community-ya.webp" alt="YA Society" style="width:100%; height:100%; object-fit:cover; border-radius:22px; display:block;">
       </div>
       <div>
         <div style="font-size:12.5px; letter-spacing:2.5px; font-weight:700; text-transform:uppercase; margin-bottom:18px;">18 – 30s</div>
@@ -153,7 +157,7 @@
   <div id="mens" style="scroll-margin-top:130px; background:#FFFFFF; border-top:1px solid #ECE5D8; border-bottom:1px solid #ECE5D8;">
     <div data-flip style="max-width:1240px; margin:0 auto; padding:clamp(48px,7vw,88px) clamp(20px,4vw,56px); display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:clamp(28px,5vw,64px); align-items:center;">
       <div style="width:100%; aspect-ratio:1.2;">
-        <img src="assets/community-mens.webp" alt="Forged Men’s Community" style="width:100%; height:100%; object-fit:cover; border-radius:22px; display:block;">
+        <img src="/assets/community-mens.webp" alt="Forged Men’s Community" style="width:100%; height:100%; object-fit:cover; border-radius:22px; display:block;">
       </div>
       <div>
         <div style="font-size:12.5px; letter-spacing:2.5px; font-weight:700; text-transform:uppercase; margin-bottom:18px;">Men's community</div>
@@ -169,7 +173,7 @@
   <div id="seniors" style="scroll-margin-top:130px;">
     <div style="max-width:1240px; margin:0 auto; padding:clamp(48px,7vw,88px) clamp(20px,4vw,56px); display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:clamp(28px,5vw,64px); align-items:center;">
       <div style="width:100%; aspect-ratio:1.2;">
-        <img src="assets/community-seniors.webp" alt="Salt and Light Seniors" style="width:100%; height:100%; object-fit:cover; border-radius:22px; display:block;">
+        <img src="/assets/community-seniors.webp" alt="Salt and Light Seniors" style="width:100%; height:100%; object-fit:cover; border-radius:22px; display:block;">
       </div>
       <div>
         <div style="font-size:12.5px; letter-spacing:2.5px; font-weight:700; text-transform:uppercase; margin-bottom:18px;">Seniors</div>
@@ -184,7 +188,7 @@
   <div style="border-top:1px solid #ECE5D8;">
     <div style="max-width:1240px; margin:0 auto; padding:44px clamp(20px,4vw,56px); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;">
       <div style="display:flex; align-items:center; gap:12px;">
-        <img src="assets/cp-logo-horizontal-black.png" alt="Citipointe Church" style="height:28px; width:auto; display:block;">
+        <img src="/assets/cp-logo-horizontal-black.png" alt="Citipointe Church" style="height:28px; width:auto; display:block;">
         <span style="width:1px; height:20px; background:#ECE5D8;"></span>
         <span style="font-family:'Minion Pro', Georgia, serif; font-style:italic; font-size:14px; color:#6E6759;">Communities</span>
       </div>
