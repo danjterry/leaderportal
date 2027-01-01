@@ -17,7 +17,11 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Church","@id":"https://citipointe.church/nashville#church","name":"Citipointe Church Nashville","url":"https://citipointe.church/nashville","description":"Citipointe Church Nashville is a Spirit-filled, nondenominational church on Lords Chapel Drive in south Nashville. Join us Sundays at 10am.","telephone":"+16152355675","image":"https://citipointe.church/assets/photo-8.webp","address":{"@type":"PostalAddress","streetAddress":"7533 Lords Chapel Drive","addressLocality":"Nashville","addressRegion":"TN","postalCode":"37211","addressCountry":"US"},"parentOrganization":{"@type":"Church","name":"Citipointe Church","url":"https://citipointe.church/"},"sameAs":["https://www.instagram.com/citipointenashville/","https://www.facebook.com/CitipointeNashville/"]}</script>
-<script src="./support.js"></script>
+<script>
+  // /nashville/ also serves this page, but the shared menu loads relative to the address. Drop the trailing slash first.
+  if (/.\/$/.test(location.pathname)) history.replaceState(null, '', location.pathname.replace(/\/+$/, '') + location.search + location.hash);
+</script>
+<script src="/support.js"></script>
 </head>
 <body>
 <x-dc>
@@ -38,7 +42,7 @@
 
   <!-- HERO -->
   <div style="position:relative; min-height:clamp(420px,62vh,600px); display:flex; align-items:flex-end; background:#191713;">
-    <img src="assets/photo-8.webp" alt="People gathering outside Citipointe Church Nashville" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 60%; opacity:0.72;">
+    <img src="/assets/photo-8.webp" alt="People gathering outside Citipointe Church Nashville" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 60%; opacity:0.72;">
     <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(25,23,19,0.1) 25%, rgba(25,23,19,0.85) 100%);"></div>
     <div style="position:relative; width:100%; padding:clamp(36px,6vw,56px) clamp(20px,4vw,72px) clamp(32px,5vw,48px); color:#FDFBF7;">
       <h1 style="font-weight:800; font-size:clamp(36px,5.5vw,66px); line-height:1.05; margin:0 0 18px; letter-spacing:-1.5px; max-width:900px;">Citipointe Church Nashville</h1>
@@ -60,7 +64,7 @@
         <p style="font-size:17px; line-height:1.8; color:#6E6759; margin:0 0 18px;">We're part of Citipointe, a global family of churches that began in Brisbane, Australia in 1974. Come as you are. We'd love to save you a seat.</p>
       </div>
       <div>
-        <img src="assets/photo-1.webp" alt="Friends greeting each other at the door" style="width:100%; aspect-ratio:1.3; border-radius:22px; object-fit:cover; display:block;">
+        <img src="/assets/photo-1.webp" alt="Friends greeting each other at the door" style="width:100%; aspect-ratio:1.3; border-radius:22px; object-fit:cover; display:block;">
       </div>
     </div>
   </div>
@@ -125,7 +129,7 @@
   <div style="border-top:1px solid #ECE5D8;">
     <div style="max-width:1240px; margin:0 auto; padding:44px clamp(20px,4vw,56px); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;">
       <div style="display:flex; align-items:center; gap:12px;">
-        <img src="assets/cp-logo-horizontal-black.png" alt="Citipointe Church" style="height:28px; width:auto; display:block;">
+        <img src="/assets/cp-logo-horizontal-black.png" alt="Citipointe Church" style="height:28px; width:auto; display:block;">
         <span style="width:1px; height:20px; background:#ECE5D8;"></span>
         <span style="font-family:'Minion Pro', Georgia, serif; font-style:italic; font-size:14px; color:#6E6759;">Nashville</span>
       </div>

@@ -17,7 +17,11 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Church","@id":"https://citipointe.church/franklin#church","name":"Citipointe Church Franklin","url":"https://citipointe.church/franklin","description":"Citipointe Church Franklin is a Spirit-filled, nondenominational church meeting Sundays at 11am at Expression City Theatre on the Franklin and Brentwood line.","telephone":"+16292491335","image":"https://citipointe.church/assets/photo-2.webp","address":{"@type":"PostalAddress","streetAddress":"Expression City Theatre, 1724a General George Patton Drive","addressLocality":"Brentwood","addressRegion":"TN","postalCode":"37027","addressCountry":"US"},"parentOrganization":{"@type":"Church","name":"Citipointe Church","url":"https://citipointe.church/"},"sameAs":["https://www.instagram.com/citipointefranklin/","https://www.facebook.com/p/Citipointe-Franklin-61555597406922/"]}</script>
-<script src="./support.js"></script>
+<script>
+  // /franklin/ also serves this page, but the shared menu loads relative to the address. Drop the trailing slash first.
+  if (/.\/$/.test(location.pathname)) history.replaceState(null, '', location.pathname.replace(/\/+$/, '') + location.search + location.hash);
+</script>
+<script src="/support.js"></script>
 </head>
 <body>
 <x-dc>
@@ -38,7 +42,7 @@
 
   <!-- HERO -->
   <div style="position:relative; min-height:clamp(420px,62vh,600px); display:flex; align-items:flex-end; background:#191713;">
-    <img src="assets/photo-2.webp" alt="People praying together during worship" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 40%; opacity:0.72;">
+    <img src="/assets/photo-2.webp" alt="People praying together during worship" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 40%; opacity:0.72;">
     <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(25,23,19,0.1) 25%, rgba(25,23,19,0.85) 100%);"></div>
     <div style="position:relative; width:100%; padding:clamp(36px,6vw,56px) clamp(20px,4vw,72px) clamp(32px,5vw,48px); color:#FDFBF7;">
       <h1 style="font-weight:800; font-size:clamp(36px,5.5vw,66px); line-height:1.05; margin:0 0 18px; letter-spacing:-1.5px; max-width:900px;">Citipointe Church Franklin</h1>
@@ -60,7 +64,7 @@
         <p style="font-size:17px; line-height:1.8; color:#6E6759; margin:0 0 18px;">Ethan and Emma-Grace Sherrer lead Citipointe Franklin, part of Citipointe Church and the global Citipointe family. Come as you are.</p>
       </div>
       <div>
-        <img src="assets/pastors-sherrer.webp" alt="Ethan and Emma-Grace Sherrer" style="width:100%; aspect-ratio:1.1; border-radius:22px; object-fit:cover; display:block;">
+        <img src="/assets/pastors-sherrer.webp" alt="Ethan and Emma-Grace Sherrer" style="width:100%; aspect-ratio:1.1; border-radius:22px; object-fit:cover; display:block;">
         <div style="font-weight:800; font-size:18px; margin-top:16px;">Ethan &amp; Emma-Grace Sherrer</div>
         <div style="font-family:'Minion Pro', Georgia, serif; font-style:italic; font-size:15.5px; color:#6E6759; margin-top:3px;">Franklin Location Leaders</div>
       </div>
@@ -127,7 +131,7 @@
   <div style="border-top:1px solid #ECE5D8;">
     <div style="max-width:1240px; margin:0 auto; padding:44px clamp(20px,4vw,56px); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;">
       <div style="display:flex; align-items:center; gap:12px;">
-        <img src="assets/cp-logo-horizontal-black.png" alt="Citipointe Church" style="height:28px; width:auto; display:block;">
+        <img src="/assets/cp-logo-horizontal-black.png" alt="Citipointe Church" style="height:28px; width:auto; display:block;">
         <span style="width:1px; height:20px; background:#ECE5D8;"></span>
         <span style="font-family:'Minion Pro', Georgia, serif; font-style:italic; font-size:14px; color:#6E6759;">Franklin</span>
       </div>
