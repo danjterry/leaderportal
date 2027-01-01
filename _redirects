@@ -1,5 +1,7 @@
 /  /home.dc.html  200
 /heartbeat  /heartbeat.dc.html  200
+/blog  /blog.dc.html  200
+/blog/matthew-6-33  /blog-matthew-6-33.dc.html  200
 /lifegroups  /lifegroups.dc.html  200
 /join-a-team  /join-a-team.dc.html  200
 /following-jesus  /following-jesus.dc.html  200
@@ -55,13 +57,15 @@
 /contributor/*  /  301
 /episode/*  /#sermons  301
 /event/*  /  301
-/blog/*  /  301
+/blog/:slug  /blog  302
 /events  /  301
 /media  /  301
 
 # Clean URLs: collapse .dc.html to pretty paths
 /home.dc.html  /  301
 /heartbeat.dc.html  /heartbeat  301
+/blog.dc.html  /blog  301
+/blog-matthew-6-33.dc.html  /blog/matthew-6-33  301
 /lifegroups.dc.html  /lifegroups  301
 /join-a-team.dc.html  /join-a-team  301
 /following-jesus.dc.html  /following-jesus  301
@@ -76,6 +80,7 @@
 # Short .dc links (no .html) also collapse to pretty paths
 /home.dc  /  301
 /heartbeat.dc  /heartbeat  301
+/blog.dc  /blog  301
 /lifegroups.dc  /lifegroups  301
 /join-a-team.dc  /join-a-team  301
 /following-jesus.dc  /following-jesus  301
