@@ -57,7 +57,7 @@
 /contributor/*  /  301
 /episode/*  /#sermons  301
 /event/*  /  301
-/blog/*  /blog  302
+/blog/:slug  /blog  302
 /events  /  301
 /media  /  301
 
