@@ -17,7 +17,11 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Church","@id":"https://citipointe.church/newport#church","name":"Citipointe Church Newport","url":"https://citipointe.church/newport","description":"Citipointe Church Newport meets Sundays, 10:00 to 11:45am Pacific Time, at 430 W 3rd St, Newport, WA. Citipointe Kids is for all kids up through age 10.","telephone":"+15094474121","image":"https://citipointe.church/assets/citipointe-church-newport-coming-soon.webp","email":"newport@citipointechurch.com","address":{"@type":"PostalAddress","streetAddress":"430 W 3rd St","addressLocality":"Newport","addressRegion":"WA","postalCode":"99156","addressCountry":"US"},"hasMap":"https://www.google.com/maps/search/?api=1&query=430+W+3rd+St+Newport+WA+99156","parentOrganization":{"@type":"Church","name":"Citipointe Church","url":"https://citipointe.church/"}}</script>
-<script src="./support.js"></script>
+<script>
+  // /newport/ also serves this page, but the shared menu loads relative to the address. Drop the trailing slash first.
+  if (/.\/$/.test(location.pathname)) history.replaceState(null, '', location.pathname.replace(/\/+$/, '') + location.search + location.hash);
+</script>
+<script src="/support.js"></script>
 </head>
 <body>
 <x-dc>
@@ -39,7 +43,7 @@
 
   <!-- HERO: the graphic has its own text, so it is shown whole with the welcome below it -->
   <div style="background:#191713;">
-    <img src="assets/citipointe-church-newport-coming-soon.webp" alt="Citipointe Church Newport, coming soon" width="2000" height="739" style="width:100%; height:auto; display:block;">
+    <img src="/assets/citipointe-church-newport-coming-soon.webp" alt="Citipointe Church Newport, coming soon" width="2000" height="739" style="width:100%; height:auto; display:block;">
     <div style="position:relative; width:100%; padding:clamp(36px,6vw,56px) clamp(20px,4vw,72px) clamp(32px,5vw,48px); color:#FDFBF7;">
       <div style="font-size:12px; letter-spacing:2.5px; font-weight:700; color:#B9B2A4; text-transform:uppercase; margin-bottom:16px;">Newport, Washington</div>
       <h1 style="font-weight:800; font-size:clamp(36px,5.5vw,66px); line-height:1.05; margin:0 0 18px; letter-spacing:-1.5px; max-width:900px;">Welcome to Citipointe Church Newport</h1>
@@ -157,7 +161,7 @@
     <div style="max-width:1240px; margin:0 auto; padding:clamp(56px,8vw,96px) clamp(20px,4vw,56px); display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:clamp(32px,5vw,72px); align-items:center;">
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:18px;">
         <div>
-            <img src="assets/pastors-ramsey.webp" alt="Joel &amp; Savannah Ramsey" style="width:100%; aspect-ratio:0.95; object-fit:cover; border-radius:22px; display:block;">
+            <img src="/assets/pastors-ramsey.webp" alt="Joel &amp; Savannah Ramsey" style="width:100%; aspect-ratio:0.95; object-fit:cover; border-radius:22px; display:block;">
             <div style="font-weight:800; font-size:18px; margin-top:16px;">Joel &amp; Savannah Ramsey</div>
             <div style="font-family:'Minion Pro', Georgia, serif; font-style:italic; font-size:15.5px; color:#B9B2A4; margin-top:3px;">Lead Pastors, Citipointe Church</div>
           </div>
@@ -206,7 +210,7 @@
   <div style="border-top:1px solid #ECE5D8;">
     <div style="max-width:1240px; margin:0 auto; padding:44px clamp(20px,4vw,56px); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;">
       <div style="display:flex; align-items:center; gap:12px;">
-        <img src="assets/cp-logo-horizontal-black.png" alt="Citipointe Church" style="height:28px; width:auto; display:block;">
+        <img src="/assets/cp-logo-horizontal-black.png" alt="Citipointe Church" style="height:28px; width:auto; display:block;">
         <span style="width:1px; height:20px; background:#ECE5D8;"></span>
         <span style="font-family:'Minion Pro', Georgia, serif; font-style:italic; font-size:14px; color:#6E6759;">Newport</span>
       </div>
