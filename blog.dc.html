@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<title>Blog | Citipointe Church</title>
+<meta name="description" content="Articles and Bible teaching from Citipointe Church in Nashville and Franklin, Tennessee.">
+<link rel="canonical" href="https://citipointe.church/blog">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Citipointe Church">
+<meta property="og:title" content="Blog | Citipointe Church">
+<meta property="og:description" content="Articles and Bible teaching from Citipointe Church in Nashville and Franklin, Tennessee.">
+<meta property="og:url" content="https://citipointe.church/blog">
+<meta property="og:image" content="https://citipointe.church/assets/og-default.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    body { margin: 0; background: #FDFBF7; font-family: 'Proxima Nova', 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    * { box-sizing: border-box; }
+    a { color: #191713; }
+    a:hover { color: #4A443A; }
+    ::selection { background: #F3E7D8; }
+  </style>
+</helmet>
+
+<div style="min-height:100vh; background:#FDFBF7; color:#191713;">
+
+  <!-- NAV -->
+  <dc-import name="site-nav" active="blog" page-label="Blog" cta-label="Plan your visit" cta-href="/#visit" style="position:sticky; top:0; z-index:40;" hint-size="100%,63px"></dc-import>
+
+  <!-- HERO -->
+  <div style="max-width:1240px; margin:0 auto; padding:clamp(48px,8vw,88px) clamp(20px,4vw,56px) clamp(36px,5vw,64px); text-align:center;">
+    <img src="assets/cp-icon-black.png" alt="" style="width:46px; height:auto; margin:0 auto 22px; display:block;">
+    <h1 style="font-weight:800; font-size:clamp(38px,6.5vw,66px); line-height:1.04; margin:0 auto 26px; letter-spacing:-1.5px; max-width:820px;">Blog</h1>
+    <p style="font-size:18.5px; line-height:1.7; color:#6E6759; max-width:620px; margin:0 auto;">Articles and Bible teaching from Citipointe Church.</p>
+  </div>
+
+  <!-- POSTS: newest first. Copy one <a> block per post. -->
+  <div style="background:#FFFFFF; border-top:1px solid #ECE5D8;">
+    <div style="max-width:1240px; margin:0 auto; padding:clamp(48px,7vw,88px) clamp(20px,4vw,56px); display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%,320px), 1fr)); gap:clamp(20px,3vw,32px);">
+
+      <a href="/blog/matthew-6-33" style="display:flex; flex-direction:column; background:#FFFFFF; border:1px solid #ECE5D8; border-radius:22px; overflow:hidden; color:#191713; text-decoration:none;" style-hover="border-color:#191713;">
+        <img src="assets/bible-study.webp" alt="An open Bible with a highlighted passage" style="width:100%; aspect-ratio:1.6; object-fit:cover; display:block;">
+        <div style="padding:clamp(22px,3vw,28px); display:flex; flex-direction:column; gap:12px; align-items:flex-start; flex:1;">
+          <div style="font-size:12.5px; letter-spacing:2.5px; font-weight:700; text-transform:uppercase;">Matthew 6:33</div>
+          <h2 style="font-weight:800; font-size:24px; line-height:1.2; margin:0; letter-spacing:-0.5px;"><span style="display:inline-block; background:#F3E7D8; color:#7A4B1E; font-weight:700; font-size:12.5px; line-height:1.5; padding:3px 10px; border-radius:8px; letter-spacing:0;">[TBC] Joel's article title</span></h2>
+          <div style="font-size:15px; line-height:1.7; color:#6E6759;"><span style="display:inline-block; background:#F3E7D8; color:#7A4B1E; font-weight:700; font-size:12.5px; line-height:1.5; padding:3px 10px; border-radius:8px; letter-spacing:0;">[TBC] One or two sentences from the article</span></div>
+          <div style="font-size:14px; line-height:1.7; color:#6E6759;">Pastor Joel Ramsey &middot; <span style="display:inline-block; background:#F3E7D8; color:#7A4B1E; font-weight:700; font-size:12.5px; line-height:1.5; padding:3px 10px; border-radius:8px; letter-spacing:0;">[TBC] Date</span></div>
+          <div style="font-size:14.5px; font-weight:700; margin-top:auto; padding-top:8px;">Read more &rarr;</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div style="border-top:1px solid #ECE5D8;">
+    <div style="max-width:1240px; margin:0 auto; padding:44px clamp(20px,4vw,56px); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <img src="assets/cp-logo-horizontal-black.png" alt="Citipointe Church" style="height:28px; width:auto; display:block;">
+        <span style="width:1px; height:20px; background:#ECE5D8;"></span>
+        <span style="font-family:'Minion Pro', Georgia, serif; font-style:italic; font-size:14px; color:#6E6759;">Blog</span>
+      </div>
+      <div style="display:flex; gap:12px 32px; font-size:14px; color:#6E6759; flex-wrap:wrap;">
+        <a href="/heartbeat" style="color:#6E6759; text-decoration:none;">Heartbeat</a>
+        <a href="/join-a-team" style="color:#6E6759; text-decoration:none;">Join a Team</a>
+        <a href="/lifegroups" style="color:#6E6759; text-decoration:none;">Lifegroups</a>
+        <a href="/communities" style="color:#6E6759; text-decoration:none;">Communities</a>
+        <a href="/equip" style="color:#6E6759; text-decoration:none;">Equip</a>
+        <a href="/academy" style="color:#6E6759; text-decoration:none;">The Academy</a>
+        <a href="/kingdom-builders" style="color:#6E6759; text-decoration:none;">Kingdom Builders</a>
+        <a href="/blog" style="color:#6E6759; text-decoration:none;">Blog</a>
+        <a href="https://citipointe.ccbchurch.com/goto/forms/10/responses/new" target="_blank" rel="noopener" style="color:#6E6759; text-decoration:none;">Need prayer?</a>
+        <a href="/leader-portal" style="color:#6E6759; text-decoration:none;">Leader Portal</a>
+        <a href="/staff" style="color:#6E6759; text-decoration:none;">Staff hub</a>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; align-items:center; gap:14px;"><span style="font-size:11px; letter-spacing:1.5px; text-transform:uppercase; font-weight:700; color:#B0A897; min-width:64px;">Nashville</span><span style="display:flex; align-items:center; gap:16px;"><a href="https://www.instagram.com/citipointenashville/" target="_blank" rel="noopener" aria-label="Instagram" style="color:#6E6759; display:inline-flex; padding:12px; margin:-12px;" style-hover="color:#191713;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg></a> <a href="https://www.facebook.com/CitipointeNashville/" target="_blank" rel="noopener" aria-label="Facebook" style="color:#6E6759; display:inline-flex; padding:12px; margin:-12px;" style-hover="color:#191713;"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"></path></svg></a></span></div>
+            <div style="display:flex; align-items:center; gap:14px;"><span style="font-size:11px; letter-spacing:1.5px; text-transform:uppercase; font-weight:700; color:#B0A897; min-width:64px;">Franklin</span><span style="display:flex; align-items:center; gap:16px;"><a href="https://www.instagram.com/citipointefranklin/" target="_blank" rel="noopener" aria-label="Instagram" style="color:#6E6759; display:inline-flex; padding:12px; margin:-12px;" style-hover="color:#191713;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg></a> <a href="https://www.facebook.com/p/Citipointe-Franklin-61555597406922/" target="_blank" rel="noopener" aria-label="Facebook" style="color:#6E6759; display:inline-flex; padding:12px; margin:-12px;" style-hover="color:#191713;"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"></path></svg></a></span></div>
+          </div>
+      <div style="font-size:13px; color:#B0A897; flex:1 1 100%;">&copy; 2026 Citipointe Church &middot; To unmistakably influence our world for good and for God &middot; Part of the global Citipointe family &middot; <a href="https://citipointechurch.com" target="_blank" rel="noopener" style="color:#191713; text-decoration:none; font-weight:600;">www.citipointechurch.com</a></div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

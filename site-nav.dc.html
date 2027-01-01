@@ -61,6 +61,7 @@
             </div>
           </sc-if>
         </div>
+        <a href="/blog" style="color:{{ blogColor }}; font-weight:{{ blogWeight }}; text-decoration:none; white-space:nowrap; font-size:15px; padding:8px 10px;">Blog</a>
         <div style="position:relative;" onMouseEnter="{{ openGive }}" onMouseLeave="{{ closeDrop }}">
           <button onClick="{{ toggleGive }}" style="display:flex; align-items:center; gap:6px; background:none; border:none; cursor:pointer; font-family:inherit; font-size:15px; font-weight:{{ giveWeight }}; color:{{ giveColor }}; padding:8px 10px; white-space:nowrap;">Give
             <svg width="10" height="10" viewBox="0 0 10 10" style="transition:transform 0.15s; transform:{{ giveChev }};"><path d="M1 3l4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
@@ -121,6 +122,7 @@
           <a href="/academy" onClick="{{ closeMobile }}" style="padding:11px 16px; font-size:15.5px; font-weight:500; color:#4A443A; text-decoration:none;">The Academy</a>
         </div>
       </sc-if>
+      <a href="/blog" onClick="{{ closeMobile }}" style="padding:15px 2px; font-size:16.5px; font-weight:600; color:#191713; text-decoration:none; border-bottom:1px solid #F0EADD;">Blog</a>
       <button onClick="{{ toggleAccGive }}" style="display:flex; align-items:center; justify-content:space-between; background:none; border:none; border-bottom:1px solid #F0EADD; padding:15px 2px; font-family:inherit; font-size:16.5px; font-weight:600; color:#191713; cursor:pointer; text-align:left;">Give
         <svg width="12" height="12" viewBox="0 0 10 10" style="transition:transform 0.15s; transform:{{ accGiveChev }};"><path d="M1 3l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
       </button>
@@ -135,7 +137,7 @@
   </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1280, &quot;height&quot;: 320}, &quot;active&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;home&quot;, &quot;following&quot;, &quot;heartbeat&quot;, &quot;team&quot;, &quot;lifegroups&quot;, &quot;communities&quot;, &quot;equip&quot;, &quot;academy&quot;, &quot;give&quot;, &quot;&quot;], &quot;default&quot;: &quot;home&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Nav&quot;}, &quot;pageLabel&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Nav&quot;}, &quot;homeLabel&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;Home&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Nav&quot;}, &quot;homeHref&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;/&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Nav&quot;}, &quot;ctaLabel&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;Plan your visit&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;CTA&quot;}, &quot;ctaHref&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;#&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;CTA&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1280, &quot;height&quot;: 320}, &quot;active&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;home&quot;, &quot;following&quot;, &quot;heartbeat&quot;, &quot;team&quot;, &quot;lifegroups&quot;, &quot;communities&quot;, &quot;equip&quot;, &quot;academy&quot;, &quot;blog&quot;, &quot;give&quot;, &quot;&quot;], &quot;default&quot;: &quot;home&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Nav&quot;}, &quot;pageLabel&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Nav&quot;}, &quot;homeLabel&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;Home&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Nav&quot;}, &quot;homeHref&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;/&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Nav&quot;}, &quot;ctaLabel&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;Plan your visit&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;CTA&quot;}, &quot;ctaHref&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;#&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;CTA&quot;}}">
 class Component extends DCLogic {
   state = { drop: null, mobileMenu: false, accNext: false, accEquip: false, accGive: false, accComm: false, isMobile: typeof window !== 'undefined' && window.innerWidth < 1060, narrow: typeof window !== 'undefined' && window.innerWidth < 1260 };
   componentDidMount() {
@@ -165,6 +167,7 @@ class Component extends DCLogic {
       commColor: col(commActive), commWeight: wt(commActive),
       nextColor: col(nextActive), nextWeight: wt(nextActive),
       equipColor: col(equipActive), equipWeight: wt(equipActive),
+      blogColor: col(active === 'blog'), blogWeight: wt(active === 'blog'),
       isDesktop: !s.isMobile, isMobileVal: s.isMobile,
       giveColor: col(giveActive), giveWeight: wt(giveActive),
       commOpen: s.drop === 'comm', commChev: s.drop === 'comm' ? 'rotate(180deg)' : 'none',
