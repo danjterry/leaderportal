@@ -16,7 +16,11 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script src="./support.js"></script>
+<script>
+  // /kingdom-builders/ also serves this page, but the shared menu loads relative to the address. Drop the trailing slash first.
+  if (/.\/$/.test(location.pathname)) history.replaceState(null, '', location.pathname.replace(/\/+$/, '') + location.search + location.hash);
+</script>
+<script src="/support.js"></script>
 </head>
 <body>
 <x-dc>
@@ -54,7 +58,7 @@
   <div style="background:#FFFFFF; border-bottom:1px solid #ECE5D8;">
     <div style="max-width:1240px; margin:0 auto; padding:clamp(48px,7vw,88px) clamp(20px,4vw,56px); display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:clamp(28px,5vw,64px); align-items:start;">
       <div>
-        <img src="assets/pastors-ramsey.webp" alt="Pastors Joel and Savannah Ramsey" style="width:100%; border-radius:22px; display:block; margin-bottom:18px;">
+        <img src="/assets/pastors-ramsey.webp" alt="Pastors Joel and Savannah Ramsey" style="width:100%; border-radius:22px; display:block; margin-bottom:18px;">
         <div style="font-size:14px; color:#6E6759; text-align:center;">Pastors Joel &amp; Savannah Ramsey</div>
       </div>
       <div>
@@ -221,7 +225,7 @@
   <div style="border-top:1px solid #ECE5D8;">
     <div style="max-width:1240px; margin:0 auto; padding:44px clamp(20px,4vw,56px); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;">
       <div style="display:flex; align-items:center; gap:12px;">
-        <img src="assets/cp-logo-horizontal-black.png" alt="Citipointe Church" style="height:28px; width:auto; display:block;">
+        <img src="/assets/cp-logo-horizontal-black.png" alt="Citipointe Church" style="height:28px; width:auto; display:block;">
         <span style="width:1px; height:20px; background:#ECE5D8;"></span>
         <span style="font-family:'Minion Pro', Georgia, serif; font-style:italic; font-size:14px; color:#6E6759;">Kingdom Builders</span>
       </div>

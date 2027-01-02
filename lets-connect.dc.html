@@ -6,7 +6,11 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <title>Let’s Connect | Citipointe Church</title>
-<script src="./support.js"></script>
+<script>
+  // /lets-connect/ also serves this page, but the shared menu loads relative to the address. Drop the trailing slash first.
+  if (/.\/$/.test(location.pathname)) history.replaceState(null, '', location.pathname.replace(/\/+$/, '') + location.search + location.hash);
+</script>
+<script src="/support.js"></script>
 </head>
 <body>
 <x-dc>
@@ -25,7 +29,7 @@
 
   <div style="border-bottom:1px solid #ECE5D8; background:#FFFFFF;">
     <div style="max-width:900px; margin:0 auto; padding:18px clamp(20px,4vw,40px); display:flex; align-items:center; justify-content:space-between; gap:16px;">
-      <a href="/" style="display:flex; align-items:center;"><img src="assets/cp-logo-horizontal-black.png" alt="Citipointe Church" style="height:26px; width:auto; display:block;"></a>
+      <a href="/" style="display:flex; align-items:center;"><img src="/assets/cp-logo-horizontal-black.png" alt="Citipointe Church" style="height:26px; width:auto; display:block;"></a>
       <div style="font-size:12px; letter-spacing:2px; font-weight:700; color:#9C927E; text-transform:uppercase;">Let's connect</div>
     </div>
   </div>

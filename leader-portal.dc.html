@@ -14,7 +14,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <title>Leader Portal | Citipointe Church</title>
 <meta name="robots" content="noindex, nofollow">
-<script src="./support.js"></script>
+<script>
+  // /leader-portal/ also serves this page, but the shared menu loads relative to the address. Drop the trailing slash first.
+  if (/.\/$/.test(location.pathname)) history.replaceState(null, '', location.pathname.replace(/\/+$/, '') + location.search + location.hash);
+</script>
+<script src="/support.js"></script>
 </head>
 <body>
 <x-dc>
@@ -34,7 +38,7 @@
 <sc-if value="{{ showGate }}" hint-placeholder-val="{{ true }}">
   <div style="min-height:100vh; display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));">
     <div style="background:#16140F; color:#FBF8F3; display:flex; flex-direction:column; justify-content:space-between; padding:clamp(32px,5vw,56px);">
-      <a href="/" style="align-self:flex-start; display:block;"><img src="assets/cp-logo-horizontal-white.png" alt="Citipointe Church" style="height:34px; width:auto; display:block;"></a>
+      <a href="/" style="align-self:flex-start; display:block;"><img src="/assets/cp-logo-horizontal-white.png" alt="Citipointe Church" style="height:34px; width:auto; display:block;"></a>
       <div>
         <div style="font-family:'Minion Pro', Georgia, serif; font-style:italic; font-size:22px; color:#B9B2A4; margin-bottom:16px;">For the glory of God and for the sake of the world.</div>
         <h1 style="font-weight:800; font-size:clamp(30px,4vw,44px); line-height:1.08; margin:0; letter-spacing:-1px; max-width:480px;">Everything you need to serve and lead, in one place.</h1>
@@ -74,7 +78,7 @@
   <div style="position:sticky; top:0; z-index:40; background:#16140F; color:#FBF8F3;">
     <div style="max-width:1200px; margin:0 auto; padding:12px clamp(18px,4vw,40px) 0; display:flex; align-items:center; justify-content:space-between; gap:10px 16px; flex-wrap:wrap;">
       <div style="display:flex; align-items:center; gap:12px; min-width:0;">
-        <a href="/" title="Back to the public site" style="display:block;"><img src="assets/cp-logo-horizontal-white.png" alt="Citipointe Church" style="height:26px; width:auto; display:block;"></a>
+        <a href="/" title="Back to the public site" style="display:block;"><img src="/assets/cp-logo-horizontal-white.png" alt="Citipointe Church" style="height:26px; width:auto; display:block;"></a>
         <span style="width:1px; height:18px; background:#3A362E;"></span>
         <span onClick="{{ goHome }}" style="font-size:12px; font-weight:700; letter-spacing:2px; color:#B7AF9E; text-transform:uppercase; cursor:pointer; white-space:nowrap;">Leader Portal</span>
       </div>
@@ -570,8 +574,8 @@
             <div style="font-size:14.5px; color:#6B6355; line-height:1.7;">Lead from the leader's guide; give every member the group member guide. The weekly teaching videos sit behind it.</div>
           </div>
           <div style="display:flex; flex-direction:column; gap:10px;">
-            <a href="assets/multiply-vol1-leaders-guide.pdf" target="_blank" rel="noopener" style="background:#191713; color:#FBF8F3; border-radius:12px; padding:15px 22px; font-size:14.5px; font-weight:800; text-decoration:none; text-align:center;" style-hover="background:#3B372E;">Leader's guide (PDF) &darr;</a>
-            <a href="assets/multiply-vol1-group-member-guide.pdf" target="_blank" rel="noopener" style="background:#191713; color:#FBF8F3; border-radius:12px; padding:15px 22px; font-size:14.5px; font-weight:800; text-decoration:none; text-align:center;" style-hover="background:#3B372E;">Group member guide (PDF) &darr;</a>
+            <a href="/assets/multiply-vol1-leaders-guide.pdf" target="_blank" rel="noopener" style="background:#191713; color:#FBF8F3; border-radius:12px; padding:15px 22px; font-size:14.5px; font-weight:800; text-decoration:none; text-align:center;" style-hover="background:#3B372E;">Leader's guide (PDF) &darr;</a>
+            <a href="/assets/multiply-vol1-group-member-guide.pdf" target="_blank" rel="noopener" style="background:#191713; color:#FBF8F3; border-radius:12px; padding:15px 22px; font-size:14.5px; font-weight:800; text-decoration:none; text-align:center;" style-hover="background:#3B372E;">Group member guide (PDF) &darr;</a>
             <a href="https://www.multiplymovement.com/chapters" target="_blank" rel="noopener" style="border:1px solid #E0D8C8; color:#191713; border-radius:12px; padding:15px 22px; font-size:14.5px; font-weight:700; text-decoration:none; text-align:center;" style-hover="border-color:#191713;">Weekly teaching videos + chapters &rarr;</a>
           </div>
         </div>
@@ -883,7 +887,7 @@
                 <div style="font-weight:800; font-size:17px; margin-bottom:14px;">Guides</div>
                 <div style="display:flex; flex-direction:column; gap:10px;">
                   <sc-if value="{{ isLGTraining }}" hint-placeholder-val="{{ false }}">
-                    <a href="assets/lifegroup-leader-training-manual.pdf" target="_blank" rel="noopener" style="font-size:14px; font-weight:700; text-decoration:none;">Lifegroup Leader Training manual (PDF) &darr;</a>
+                    <a href="/assets/lifegroup-leader-training-manual.pdf" target="_blank" rel="noopener" style="font-size:14px; font-weight:700; text-decoration:none;">Lifegroup Leader Training manual (PDF) &darr;</a>
                     <div onClick="{{ goCommunion }}" style="font-size:14px; font-weight:700; cursor:pointer;">How to take Communion together &rarr;</div>
                     <div onClick="{{ goLeadLifegroup }}" style="font-size:14px; font-weight:700; cursor:pointer;">Lifegroup leader playbook &rarr;</div>
                   </sc-if>
