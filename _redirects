@@ -12,6 +12,8 @@
 /visit-us  /visit-us.dc.html  200
 /lets-connect  /lets-connect.dc.html  200
 /community-calendar  /community-calendar.dc.html  200
+/nashville  /nashville.dc.html  200
+/franklin  /franklin.dc.html  200
 /letsconnect  /lets-connect  301
 /visit-us.dc.html  /visit-us  301
 
@@ -46,8 +48,6 @@
 /women  /communities  301
 /prayer  https://citipointe.ccbchurch.com/goto/forms/10/responses/new  302
 /contact  /heartbeat  301
-/nashville  /  301
-/franklin  /  301
 /calendar  /  301
 /adults  /communities  301
 /sunday-sermons  /#sermons  301
@@ -72,6 +72,8 @@
 /leader-portal.dc.html  /leader-portal  301
 /lets-connect.dc.html  /lets-connect  301
 /community-calendar.dc.html  /community-calendar  301
+/nashville.dc.html  /nashville  301
+/franklin.dc.html  /franklin  301
 
 # Short .dc links (no .html) also collapse to pretty paths
 /home.dc  /  301
@@ -87,6 +89,8 @@
 /lets-connect.dc  /lets-connect  301
 /visit-us.dc  /visit-us  301
 /community-calendar.dc  /community-calendar  301
+/nashville.dc  /nashville  301
+/franklin.dc  /franklin  301
 
 # Staff Hub
 /staff/home.dc  /staff  301
