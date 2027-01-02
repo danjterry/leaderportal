@@ -1315,7 +1315,7 @@ class Component extends DCLogic {
       { label: 'Summer season', range: 'June \u2013 July', months: [5, 6], startDay: 1 },
     ];
     // Once the Launch Night tile hides, the fall season shows as a regular season card
-    if (!this.launchNightVisible()) defs.push({ label: 'Fall season', range: 'Sep 2 \u2013 Nov 18', months: [8, 9, 10], startDay: 2 });
+    if (!this.launchNightVisible()) defs.push({ label: 'Fall season', range: 'Sep \u2013 Nov', months: [8, 9, 10], startDay: 1 });
     return defs.map(d => {
       const active = d.months.includes(m);
       const now = new Date();
