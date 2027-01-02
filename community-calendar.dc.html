@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="The big dates across Citipointe, in one place. See what’s coming up over the next few months, plus our regular rhythms, so you can save the date and bring a friend.">
-<script src="./support.js"></script>
+<script>
+  // /community-calendar/ also serves this page, but the shared menu loads relative to the address. Drop the trailing slash first.
+  if (/.\/$/.test(location.pathname)) history.replaceState(null, '', location.pathname.replace(/\/+$/, '') + location.search + location.hash);
+</script>
+<script src="/support.js"></script>
 </head>
 <body>
 <x-dc>
@@ -27,7 +31,7 @@
 
   <!-- HERO -->
   <div style="max-width:1240px; margin:0 auto; padding:clamp(48px,8vw,88px) clamp(20px,4vw,56px) clamp(32px,4vw,48px); text-align:center;">
-    <img src="assets/cp-icon-black.png" alt="" style="width:46px; height:auto; margin:0 auto 22px; display:block;">
+    <img src="/assets/cp-icon-black.png" alt="" style="width:46px; height:auto; margin:0 auto 22px; display:block;">
     <div style="font-family:'Minion Pro', Georgia, serif; font-style:italic; font-size:24px; margin-bottom:18px;">The big dates, in one place.</div>
     <h1 style="font-weight:800; font-size:clamp(38px,6.5vw,66px); line-height:1.04; margin:0 auto 26px; letter-spacing:-1.5px;">Community Calendar</h1>
     <p style="font-size:18.5px; line-height:1.7; color:#6E6759; max-width:600px; margin:0 auto; text-wrap:pretty;">What's coming up across Citipointe over the next few months — so you can save the date and bring a friend.</p>
@@ -159,7 +163,7 @@
   <div style="border-top:1px solid #ECE5D8;">
     <div style="max-width:1240px; margin:0 auto; padding:44px clamp(20px,4vw,56px); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;">
       <div style="display:flex; align-items:center; gap:12px;">
-        <img src="assets/cp-logo-horizontal-black.png" alt="Citipointe Church" style="height:28px; width:auto; display:block;">
+        <img src="/assets/cp-logo-horizontal-black.png" alt="Citipointe Church" style="height:28px; width:auto; display:block;">
         <span style="width:1px; height:20px; background:#ECE5D8;"></span>
         <span style="font-family:'Minion Pro', Georgia, serif; font-style:italic; font-size:14px; color:#6E6759;">Community Calendar</span>
       </div>
